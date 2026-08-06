@@ -1,0 +1,23 @@
+{
+  "name": "Bravane Industry — Custom Clothing Manufacturer",
+  "short_name": "Bravane",
+  "description": "Premier custom clothing manufacturer offering private label, OEM cut and sew, streetwear, and sportswear manufacturing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#ff3b3b",
+  "icons": [
+    {
+      "src": "images/bravane.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/bravane.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
