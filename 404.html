@@ -1,85 +1,146 @@
-﻿<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found | Bravane Industry</title>
+    <meta
+      name="description"
+      content="The page you requested could not be located. Browse Bravane Industry custom apparel manufacturing categories or contact our production desk."
+    />
+    <meta name="robots" content="noindex, follow" />
 
-<head>
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>404 — Page Not Found | Bravane Industry</title>
-  <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="https://bravaneindustry.com/404.html" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="preload" href="bravane.min.css" as="style" />
-  <link rel="stylesheet" href="bravane.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
-  <link rel="icon" type="image/png" href="images/bravane.png">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/design-system.css?v=20261225" />
+    <link rel="stylesheet" href="assets/css/components.css?v=20261225" />
+    <link rel="stylesheet" href="assets/css/layout.css?v=20261225" />
+    <!-- Favicon & Brand Icons -->
+  <link rel="icon" type="image/png" href="assets/images/bravane.png" />
+  <link rel="apple-touch-icon" href="assets/images/bravane.png" />
 </head>
-
-<body>
-  <header>
-    <div class="container navbar">
-      <a href="index.html" class="logo" aria-label="Bravane Homepage">Bravane<span>Industry</span></a>
-      <ul class="nav-links">
-        <li><a href="index.html" class="nav-link">Home</a></li>
-        <li><a href="about.html" class="nav-link">About Us</a></li>
-        <li><a href="services.html" class="nav-link">Services</a></li>
-        <li><a href="products.html" class="nav-link">Products</a></li>
-        <li><a href="blog.html" class="nav-link">Blog</a></li>
-        <li><a href="contact.html" class="nav-link">Contact</a></li>
-      </ul>
-      <div class="nav-actions">
-        <a href="https://wa.me/923440648272" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-        <a href="contact.html" class="btn btn-primary">Get a Quote</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero text-center" style="padding: calc(var(--header-height) + 2.5rem) 0 var(--sp-8); min-height: 75vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(255, 59, 59, 0.08) 0%, transparent 70%);">
+  <body>
+    <!-- Site Header -->
+    <header class="site-header" role="banner">
       <div class="container">
-        <span class="section-badge" style="background: rgba(255, 59, 59, 0.15); color: var(--primary);">404 Error</span>
-        <h1 style="font-size: clamp(3rem, 8vw, 6rem); color: var(--primary); margin: var(--sp-2) 0;">404</h1>
-        <h2>Page Not Found</h2>
-        <p class="mt-4 mb-8" style="max-width: 600px; margin-inline: auto; font-size: 1.15rem; color: var(--text-muted);">
-          The page or manufacturing specification you are looking for may have been moved, renamed, or is currently undergoing maintenance.
+        <a
+          href="/"
+          class="nav-logo"
+          aria-label="Bravane Industry — Home"
+        >
+          <div class="nav-logo__mark" aria-hidden="true">
+          <img src="assets/images/bravane-light.png" alt="Bravane Industry Logo" width="36" height="36" />
+        </div>
+          <div class="nav-logo__text">
+            <span class="nav-logo__name">Bravane</span>
+            <span class="nav-logo__tagline">Industry</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/factory">Factory</a>
+        <a href="/categories">Categories</a>
+        <a href="/products">Products</a>
+        <a href="/services">Services</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="/blog">Blog</a>
+        <a href="/contact">Contact</a>
+      </nav>
+
+        <a href="/contact#quote" class="btn btn--primary btn--sm nav-cta"
+          >Get a Quote</a
+        >
+      </div>
+    </header>
+
+    <main
+      id="main-content"
+      style="
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 72px;
+      "
+    >
+      <div
+        class="container"
+        style="
+          text-align: center;
+          max-width: 600px;
+          padding: var(--space-9) var(--container-pad);
+        "
+      >
+        <div class="label" style="margin-bottom: var(--space-2)">Error 404</div>
+        <h1
+          style="
+            font-size: clamp(var(--text-xl), 6vw, var(--text-2xl));
+            margin-bottom: var(--space-4);
+          "
+        >
+          Page Not Found
+        </h1>
+        <p
+          style="
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-7);
+            line-height: 1.7;
+          "
+        >
+          The page you are looking for may have been relocated, renamed, or is
+          currently unavailable. Explore our apparel manufacturing categories or
+          contact our production team.
         </p>
 
-        <div style="display: flex; gap: var(--sp-3); justify-content: center; flex-wrap: wrap; margin-bottom: var(--sp-8);">
-          <a href="index.html" class="btn btn-primary"><i class="fas fa-home" style="margin-right: 8px;"></i> Return to Homepage</a>
-          <a href="contact.html" class="btn btn-outline"><i class="fas fa-envelope" style="margin-right: 8px;"></i> Request Custom Quote</a>
+        <div class="flex gap-4 justify-center" style="flex-wrap: wrap; margin-bottom: var(--space-8);">
+          <a href="/" class="btn btn--primary">Return to Home</a>
+          <a href="/categories" class="btn btn--secondary">Explore All Categories</a>
+          <a href="/contact#quote" class="btn btn--ghost">Request a Quote</a>
         </div>
 
-        <div class="grid grid-3" style="max-width: 900px; margin: 0 auto; text-align: left;">
-          <div class="card glass">
-            <h3><i class="fas fa-tshirt" style="color: var(--primary); margin-right: 8px;"></i> Streetwear</h3>
-            <p style="font-size: 0.95rem;">Heavyweight hoodies, boxy oversized tees, and puff printing.</p>
-            <a href="streetwear.html" style="color: var(--primary); text-decoration: underline; font-weight: 600; font-size: 0.9rem;">View Streetwear →</a>
+        <div style="text-align: left; background: var(--color-bg-alt, #f7f7f8); border: 1px solid var(--color-border, #e4e4e8); border-radius: 8px; padding: 24px; margin-top: 24px;">
+          <h2 style="font-size: 1.1rem; margin-bottom: 12px; color: var(--color-text);">Popular Manufacturing Categories:</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;">
+            <a href="/categories/sportswear" style="color: var(--color-accent, #e11d2a); text-decoration: underline;">Sportswear</a>
+            <a href="/categories/streetwear" style="color: var(--color-accent, #e11d2a); text-decoration: underline;">Streetwear</a>
+            <a href="/categories/gymwear" style="color: var(--color-accent, #e11d2a); text-decoration: underline;">Gymwear</a>
+            <a href="/categories/safetywear" style="color: var(--color-accent, #e11d2a); text-decoration: underline;">Safetywear</a>
           </div>
-          <div class="card glass">
-            <h3><i class="fas fa-cogs" style="color: var(--primary); margin-right: 8px;"></i> Services</h3>
-            <p style="font-size: 0.95rem;">OEM cut and sew, low 25 MOQ, sample making & tech pack review.</p>
-            <a href="services.html" style="color: var(--primary); text-decoration: underline; font-weight: 600; font-size: 0.9rem;">View Services →</a>
-          </div>
-          <div class="card glass">
-            <h3><i class="fas fa-globe" style="color: var(--primary); margin-right: 8px;"></i> Locations</h3>
-            <p style="font-size: 0.95rem;">Serving clothing brands in US, UK, Canada, Australia & Europe.</p>
-            <a href="clothing-manufacturer-usa.html" style="color: var(--primary); text-decoration: underline; font-weight: 600; font-size: 0.9rem;">View USA Hub →</a>
+          <h2 style="font-size: 1.1rem; margin-top: 20px; margin-bottom: 12px; color: var(--color-text);">Manufacturing Services:</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;">
+            <a href="/services#oem-odm" style="color: var(--color-accent, #e11d2a); text-decoration: underline;">OEM &amp; ODM Manufacturing</a>
+            <a href="/services#private-label" style="color: var(--color-accent, #e11d2a); text-decoration: underline;">Private Label Production</a>
+            <a href="/services#sampling" style="color: var(--color-accent, #e11d2a); text-decoration: underline;">Custom Sampling</a>
+            <a href="/factory" style="color: var(--color-accent, #e11d2a); text-decoration: underline;">Factory &amp; Capabilities</a>
           </div>
         </div>
       </div>
-    </section>
-  </main>
+    </main>
 
-  <footer style="background: var(--bg-darker); padding: var(--sp-8) 0; border-top: 1px solid var(--border);">
-    <div class="container text-center" style="color: var(--text-muted); font-size: 0.9rem;">
-      &copy; 2026 Bravane Industry. All rights reserved. | <a href="index.html" style="color: var(--primary);">Home</a> | <a href="contact.html" style="color: var(--text-muted);">Contact</a>
-    </div>
-  </footer>
+    <!-- Site Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-bottom" style="border-top: none">
+          <p class="footer-bottom__copy">
+            &copy; <span data-current-year>2026</span> Bravane Industry. All rights reserved.
+          </p>
+          <div class="footer-bottom__legal">
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/contact">Contact Office</a>
+          </div>
+        </div>
+      </div>
+    </footer>
 
-  <script src="script.min.js" defer></script>
-</body>
+    <script src="assets/js/main.js" defer></script>
+  </body>
 </html>

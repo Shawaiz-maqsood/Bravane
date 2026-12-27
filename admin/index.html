@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Admin Dashboard | Bravane Industry Management System</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <!-- Favicon & Brand Icons -->
+  <link rel="icon" type="image/png" href="../assets/images/bravane.png" />
+  <link rel="apple-touch-icon" href="../assets/images/bravane.png" />
+</head>
+<body>
+  <div class="admin-layout">
+    
+    <!-- ── Sidebar Backdrop for Mobile/Tablet ── -->
+    <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop" onclick="AdminApp.toggleSidebar(false)" aria-hidden="true"></div>
+
+    <!-- ── Sidebar ──────────────────────────────────────────────────────── -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-sidebar__header">
+        <a href="index.html" class="admin-sidebar__brand" style="display: flex; align-items: center; gap: 10px;">
+          <img src="../assets/images/bravane-light.png" alt="Bravane Industry" width="32" height="32" style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px; flex-shrink: 0;" />
+          <div>
+            <div class="admin-sidebar__brand-name">BRAVANE <span>INDUSTRY</span></div>
+            <div class="admin-sidebar__brand-tag">MANAGEMENT CONSOLE</div>
+          </div>
+        </a>
+        <button class="admin-sidebar__close btn-logout" id="btn-sidebar-close" style="display: none; padding: 4px; min-width: 36px; min-height: 36px;" onclick="AdminApp.toggleSidebar(false)" aria-label="Close Navigation Sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="admin-nav__heading">Executive Dashboard</div>
+        <a class="admin-nav__link active" data-tab="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Overview &amp; Metrics</span>
+        </a>
+
+        <div class="admin-nav__heading">Leads &amp; CRM Engine</div>
+        <a class="admin-nav__link" data-tab="inquiries" id="nav-link-inquiries">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <span>All Inquiries &amp; Leads</span>
+          <span class="admin-nav__count" id="badge-inquiries-count" style="display: none;">0</span>
+        </a>
+        <a class="admin-nav__link" data-tab="quotes" id="nav-link-quotes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Quote Tech Packs</span>
+        </a>
+        <a class="admin-nav__link" data-tab="followups" id="nav-link-followups">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+          <span>Follow-ups Scheduled</span>
+          <span class="admin-nav__count" id="badge-followups-count" style="display: none; background: #ef4444;">0</span>
+        </a>
+
+        <div class="admin-nav__heading">Catalog &amp; Capabilities</div>
+        <a class="admin-nav__link" data-tab="products" id="nav-link-products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span>Product Catalog</span>
+        </a>
+        <a class="admin-nav__link" data-tab="categories" id="nav-link-categories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <span>Categories</span>
+        </a>
+        <a class="admin-nav__link" data-tab="services" id="nav-link-services">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Services &amp; Capabilities</span>
+        </a>
+
+        <div class="admin-nav__heading">Showcase &amp; Content CMS</div>
+        <a class="admin-nav__link" data-tab="pages" id="nav-link-pages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          <span>Page Content Editor</span>
+        </a>
+        <a class="admin-nav__link" data-tab="portfolio" id="nav-link-portfolio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <span>Portfolio &amp; Drops</span>
+        </a>
+        <a class="admin-nav__link" data-tab="testimonials" id="nav-link-testimonials">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>Client Proof &amp; Reviews</span>
+        </a>
+        <a class="admin-nav__link" data-tab="faqs" id="nav-link-faqs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span>FAQ Central Hub</span>
+        </a>
+        <a class="admin-nav__link" data-tab="blogs" id="nav-link-blogs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Articles &amp; Guides</span>
+        </a>
+        <a class="admin-nav__link" data-tab="media" id="nav-link-media">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span>Media Library</span>
+        </a>
+
+        <div class="admin-nav__heading">SEO &amp; Growth</div>
+        <a class="admin-nav__link" data-tab="redirects" id="nav-link-redirects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"></polyline><path d="M4 20v-7a4 4 0 0 1 4-4h12"></path></svg>
+          <span>URL 301/302 Redirects</span>
+        </a>
+
+        <div class="admin-nav__heading">System &amp; Security</div>
+        <a class="admin-nav__link" data-tab="users" id="nav-link-users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>User &amp; RBAC Control</span>
+        </a>
+        <a class="admin-nav__link" data-tab="activity" id="nav-link-activity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>Activity Audit Log</span>
+        </a>
+        <a class="admin-nav__link" data-tab="settings" id="nav-link-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Global Settings &amp; SEO</span>
+        </a>
+        <a href="../index.html" target="_blank" class="admin-nav__link" style="margin-top: auto; color: var(--admin-accent);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <span>View Live Website ↗</span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar__footer">
+        <div class="admin-user-avatar" id="admin-user-avatar">A</div>
+        <div class="admin-user-info">
+          <div class="admin-user-name" id="admin-user-name">Master Administrator</div>
+          <div class="admin-user-role" id="admin-user-role">SUPERADMIN</div>
+        </div>
+        <button class="btn-logout" id="btn-change-pwd-trigger" title="Change Password" onclick="AdminApp.openChangePasswordModal()" style="margin-right: 4px; color: var(--admin-accent);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </button>
+        <button class="btn-logout" id="btn-logout" title="Sign Out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Main Content Area ────────────────────────────────────────────── -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button class="btn-logout btn-sidebar-toggle" id="btn-sidebar-toggle" onclick="AdminApp.toggleSidebar()" aria-label="Toggle Navigation Sidebar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="admin-topbar__title" id="admin-page-title">Executive Management Console</div>
+        </div>
+        <div class="admin-topbar__actions">
+          <div class="status-pill status-pill--paused" id="topbar-intake-pill" onclick="AdminApp.toggleOrderIntake()" title="Click to toggle order intake status">
+            <span class="status-pill__dot"></span>
+            <span class="status-pill__text" id="topbar-intake-text">Orders: Paused</span>
+          </div>
+          <button class="btn btn--secondary btn--sm btn-topbar-action" onclick="AdminApp.openChangePasswordModal()" title="Change Password">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span class="btn-topbar-text">Change Password</span>
+          </button>
+          <div class="db-pill" title="Cloudflare D1: Connected">
+            <span class="db-pill__dot"></span>
+            <span class="db-pill__text">D1: Connected</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+
+        <!-- ════════ TAB 1: OVERVIEW ════════ -->
+        <section class="tab-panel active" id="tab-overview">
+          
+          <!-- Executive Order Intake Status Alert Banner -->
+          <div class="exec-intake-banner paused" id="exec-intake-banner">
+            <div class="exec-intake-banner__indicator">
+              <div class="exec-intake-pulse"></div>
+            </div>
+            <div class="exec-intake-banner__content">
+              <div class="exec-intake-banner__header">
+                <span class="exec-intake-title">ORDER INTAKE STATUS</span>
+                <span class="exec-intake-badge" id="exec-intake-badge">NEW INQUIRIES PAUSED</span>
+              </div>
+              <p class="exec-intake-desc" id="exec-intake-desc">
+                Online inquiry submissions are currently paused. Public website &amp; catalog remain 100% online (SEO intact). All existing CRM inquiries remain fully accessible.
+              </p>
+              <div class="exec-intake-actions">
+                <button type="button" class="btn btn--primary btn--sm" id="btn-toggle-intake" onclick="AdminApp.toggleOrderIntake()" style="font-weight: 800; background: #f59e0b; color: #0b0f17;">
+                  <span id="btn-toggle-intake-icon">▶</span> <span id="btn-toggle-intake-text">Resume New Inquiries</span>
+                </button>
+                <button type="button" class="btn btn--secondary btn--sm" onclick="AdminApp.switchTab('settings')">
+                  <span>⚙ Settings</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons Row -->
+          <div class="quick-actions-bar">
+            <button type="button" class="btn btn--primary btn--sm" onclick="AdminApp.openProductModal()">+ Add New Product</button>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="AdminApp.openCategoryModal()">+ Add Category</button>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="AdminApp.openBlogModal()">+ Write Article</button>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="AdminApp.runQuickSeoAudit()">🔍 Run SEO Audit</button>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="AdminApp.runLinkFlowAudit()">🔗 Link Flow &amp; Orphans</button>
+          </div>
+
+          <!-- KPI Metric Cards Grid -->
+          <div class="metric-grid">
+            <div class="metric-card">
+              <div class="metric-card__header">
+                <span class="metric-card__label">ACTIVE PRODUCTS</span>
+                <div class="metric-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"></rect></svg></div>
+              </div>
+              <div class="metric-card__value" id="kpi-products">23</div>
+              <div class="metric-card__sub">Live in public catalog</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-card__header">
+                <span class="metric-card__label">CATEGORIES</span>
+                <div class="metric-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></div>
+              </div>
+              <div class="metric-card__value" id="kpi-categories">6</div>
+              <div class="metric-card__sub">Apparel lines defined</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-card__header">
+                <span class="metric-card__label">TOTAL CRM LEADS</span>
+                <div class="metric-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"></rect></svg></div>
+              </div>
+              <div class="metric-card__value" id="kpi-inquiries">53</div>
+              <div class="metric-card__sub"><span id="kpi-new-inquiries" style="color: #38bdf8; font-weight:700;">5</span> new submissions pending</div>
+            </div>
+
+            <div class="metric-card metric-card--seo">
+              <div class="metric-card__header">
+                <span class="metric-card__label">TECHNICAL SEO HEALTH</span>
+                <div class="metric-card__icon" style="color: #34d399; background: rgba(52, 211, 153, 0.15); border-color: rgba(52, 211, 153, 0.4);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+              </div>
+              <div class="metric-card__value" style="color: #34d399;" id="kpi-seo-score">100%</div>
+              <div class="metric-card__sub" id="kpi-seo-sub">40/40 Pages Fully Indexed</div>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <div class="admin-card">
+              <div class="admin-card__header">
+                <div class="admin-card__title">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                  Recent Quote Requests & Inquiries
+                </div>
+                <button class="btn btn--secondary btn--sm" onclick="AdminApp.switchTab('inquiries')">Open CRM Pipeline →</button>
+              </div>
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Customer / Brand</th>
+                      <th>Category</th>
+                      <th>Est. Quantity</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overview-inquiries-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__header">
+                <div class="admin-card__title">Recent Activity Audit</div>
+                <button class="btn btn--secondary btn--sm" onclick="AdminApp.switchTab('activity')">View All →</button>
+              </div>
+              <div style="padding: 16px;">
+                <div class="activity-timeline" id="overview-activity-feed"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB 2: PRODUCTS ════════ -->
+        <section class="tab-panel" id="tab-products">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">Product Catalog & Specifications</div>
+              <div class="admin-card__actions">
+                <button class="btn btn--primary btn--sm" onclick="AdminApp.openProductModal()">
+                  <span>+ Add New Product</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Toolbar & Filter Controls -->
+            <div class="admin-toolbar">
+              <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <div class="search-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="filter-products-search" class="form-input" placeholder="Search by name, spec..." oninput="AdminApp.filterProducts()" />
+                </div>
+                <select id="filter-products-category" class="form-select" style="width: auto; height: 38px; font-size: 0.85rem;" onchange="AdminApp.filterProducts()">
+                  <option value="all">All Categories</option>
+                </select>
+                <select id="filter-products-status" class="form-select" style="width: auto; height: 38px; font-size: 0.85rem;" onchange="AdminApp.filterProducts()">
+                  <option value="all">All Statuses</option>
+                  <option value="active">Live Only</option>
+                  <option value="draft">Drafts Only</option>
+                </select>
+                <select id="filter-products-sort" class="form-select" style="width: auto; height: 38px; font-size: 0.85rem;" onchange="AdminApp.filterProducts()">
+                  <option value="newest">Sort: Newest First</option>
+                  <option value="name">Sort: Name (A-Z)</option>
+                  <option value="moq">Sort: MOQ</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Bulk Actions Bar -->
+            <div class="bulk-bar" id="products-bulk-bar">
+              <div>
+                <span class="bulk-bar__count" id="products-selected-count">0</span> products selected
+              </div>
+              <div style="display: flex; gap: 10px; align-items: center;">
+                <select id="bulk-category-select" class="form-select" style="width: auto; height: 34px; padding: 4px 10px; font-size: 0.8rem;">
+                  <option value="">Assign to Category...</option>
+                </select>
+                <button class="btn btn--secondary btn--sm" onclick="AdminApp.handleBulkCategoryChange()">Assign</button>
+                <button class="btn btn--secondary btn--sm" onclick="AdminApp.handleBulkStatusChange(true)">Publish All</button>
+                <button class="btn btn--secondary btn--sm" onclick="AdminApp.handleBulkStatusChange(false)">Draft All</button>
+                <button class="btn btn--danger btn--sm" onclick="AdminApp.handleBulkDelete()">Delete Selected</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"><input type="checkbox" id="products-select-all" onchange="AdminApp.toggleSelectAllProducts(this.checked)" style="accent-color: var(--admin-accent);" /></th>
+                    <th>Thumbnail</th>
+                    <th>Product Name & Description</th>
+                    <th>Category</th>
+                    <th>MOQ</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="products-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB 3: CATEGORIES ════════ -->
+        <section class="tab-panel" id="tab-categories">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">Apparel Categories & Hierarchy</div>
+              <div class="admin-card__actions">
+                <button class="btn btn--primary btn--sm" onclick="AdminApp.openCategoryModal()">
+                  <span>+ Add New Category</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Cover Image</th>
+                    <th>Category Name</th>
+                    <th>Slug</th>
+                    <th>Description</th>
+                    <th>Live Products</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="categories-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB: SERVICES & CAPABILITIES ════════ -->
+        <section class="tab-panel" id="tab-services">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">Manufacturing Services &amp; Capabilities</div>
+              <div class="admin-card__actions">
+                <button class="btn btn--primary btn--sm" onclick="AdminApp.openServiceModal()">
+                  <span>+ Add New Service</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Icon &amp; Service Name</th>
+                    <th>Slug</th>
+                    <th>Description</th>
+                    <th>Key Capabilities</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="services-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB 4: PORTFOLIO & CASE STUDIES ════════ -->
+        <section class="tab-panel" id="tab-portfolio">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">Portfolio, Case Studies & Drops</div>
+              <div class="admin-card__actions">
+                <button class="btn btn--primary btn--sm" onclick="AdminApp.openPortfolioModal()">
+                  <span>+ Add Case Study</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Title & Client</th>
+                    <th>Category</th>
+                    <th>Key Metrics</th>
+                    <th>Client Quote</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="portfolio-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB 5: TESTIMONIALS ════════ -->
+        <section class="tab-panel" id="tab-testimonials">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">Customer Reviews & Video Testimonials</div>
+              <div class="admin-card__actions">
+                <button class="btn btn--primary btn--sm" onclick="AdminApp.openTestimonialModal()">
+                  <span>+ Add Testimonial</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Client / Brand</th>
+                    <th>Country & Product</th>
+                    <th>Type</th>
+                    <th>Rating</th>
+                    <th>Quote / Link</th>
+                    <th>Homepage</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="testimonials-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB 6: FAQ HUB ════════ -->
+        <section class="tab-panel" id="tab-faqs">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">FAQ Central Repository & Page Attachments</div>
+              <div class="admin-card__actions">
+                <select id="filter-faqs-page" class="form-select" style="width: auto; height: 38px; font-size: 0.85rem;" onchange="AdminApp.loadFaqs(this.value)">
+                  <option value="all">All Locations</option>
+                  <option value="global">Global FAQ Hub</option>
+                  <option value="streetwear">Streetwear Category</option>
+                  <option value="sportswear">Sportswear Category</option>
+                  <option value="workwear">Workwear Category</option>
+                </select>
+                <button class="btn btn--primary btn--sm" onclick="AdminApp.openFaqModal()">
+                  <span>+ Add FAQ Item</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Question & Answer</th>
+                    <th>Category</th>
+                    <th>Assigned Page</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="faqs-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB: ALL INQUIRIES & CRM ════════ -->
+        <section class="tab-panel" id="tab-inquiries">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                Client Inquiries &amp; Lead Management CRM
+              </div>
+              <div class="admin-card__actions">
+                <button class="btn btn--secondary btn--sm" onclick="AdminApp.exportInquiriesCSV()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  <span>Export to CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- CRM Pipeline Filter Tabs & Search -->
+            <div class="admin-toolbar">
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <button class="btn btn--secondary btn--sm is-active" id="inq-btn-all" onclick="AdminApp.filterInquiriesByStatus('all')">All (<span id="inq-count-all">0</span>)</button>
+                <button class="btn btn--secondary btn--sm" id="inq-btn-new" style="color: var(--status-new);" onclick="AdminApp.filterInquiriesByStatus('new')">New</button>
+                <button class="btn btn--secondary btn--sm" id="inq-btn-reviewed" style="color: #60a5fa;" onclick="AdminApp.filterInquiriesByStatus('reviewed')">In Review</button>
+                <button class="btn btn--secondary btn--sm" id="inq-btn-contacted" style="color: var(--status-contacted);" onclick="AdminApp.filterInquiriesByStatus('contacted')">Contacted</button>
+                <button class="btn btn--secondary btn--sm" id="inq-btn-qualified" style="color: #a78bfa;" onclick="AdminApp.filterInquiriesByStatus('qualified')">Qualified</button>
+                <button class="btn btn--secondary btn--sm" id="inq-btn-negotiating" style="color: #fbbf24;" onclick="AdminApp.filterInquiriesByStatus('negotiating')">Negotiating</button>
+                <button class="btn btn--secondary btn--sm" id="inq-btn-converted" style="color: #34d399;" onclick="AdminApp.filterInquiriesByStatus('converted')">Won / Converted</button>
+                <button class="btn btn--secondary btn--sm" id="inq-btn-closed" style="color: #94a3b8;" onclick="AdminApp.filterInquiriesByStatus('closed')">Closed</button>
+                <button class="btn btn--secondary btn--sm" id="inq-btn-archived" style="color: #cbd5e1;" onclick="AdminApp.filterInquiriesByStatus('archived')">📁 Archive</button>
+                <button class="btn btn--secondary btn--sm" id="inq-btn-trash" style="color: #f87171;" onclick="AdminApp.filterInquiriesByStatus('trash')">🗑️ Trash</button>
+              </div>
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <select id="filter-inquiries-type" class="form-select" style="width: auto; height: 38px; font-size: 0.85rem;" onchange="AdminApp.filterInquiriesByType(this.value)">
+                  <option value="all">All Lead Types</option>
+                  <option value="quote">Quote Requests</option>
+                  <option value="contact">General Contacts</option>
+                  <option value="sample">Sample Orders</option>
+                </select>
+                <select id="filter-inquiries-email" class="form-select" style="width: auto; height: 38px; font-size: 0.85rem;" onchange="AdminApp.filterInquiriesByEmailStatus(this.value)">
+                  <option value="all">All Email Statuses</option>
+                  <option value="sent">✓ Email Sent</option>
+                  <option value="failed">⚠ Email Failed</option>
+                  <option value="simulated">🧪 Simulated</option>
+                  <option value="pending">⏳ Pending</option>
+                </select>
+                <div class="search-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="filter-inquiries-search" class="form-input" placeholder="Search buyer name, company, email, country..." oninput="AdminApp.searchInquiries(this.value)" />
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Buyer / Brand</th>
+                    <th>Contact Channels</th>
+                    <th>Market &amp; Source</th>
+                    <th>Product &amp; Volume</th>
+                    <th>Pipeline Stage</th>
+                    <th>Follow-up</th>
+                    <th>Date</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiries-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB: QUOTES & TECH PACKS ════════ -->
+        <section class="tab-panel" id="tab-quotes">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                Detailed Custom Manufacturing Quotes &amp; Tech Packs
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Brand / Buyer</th>
+                    <th>Target Product</th>
+                    <th>Target MOQ</th>
+                    <th>Tech Pack / File</th>
+                    <th>Current Status</th>
+                    <th>Received Date</th>
+                    <th style="text-align: right;">Quotation Action</th>
+                  </tr>
+                </thead>
+                <tbody id="quotes-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB: SCHEDULED FOLLOW-UPS ════════ -->
+        <section class="tab-panel" id="tab-followups">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                Scheduled Lead Follow-ups &amp; Action Items
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Buyer / Company</th>
+                    <th>Follow-up Due</th>
+                    <th>Assigned Rep</th>
+                    <th>Stage</th>
+                    <th>Latest Remarks</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="followups-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB: PAGE CONTENT CMS ════════ -->
+        <section class="tab-panel" id="tab-pages">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                Page Content Sections &amp; Copy CMS
+              </div>
+              <div class="admin-card__actions">
+                <select id="filter-pages-select" class="form-select" style="width: auto; height: 38px; font-size: 0.85rem;" onchange="AdminApp.loadPageSections(this.value)">
+                  <option value="all">All Pages</option>
+                  <option value="home">Home Page (index.html)</option>
+                  <option value="about">About Page (about.html)</option>
+                  <option value="factory">Factory Page (factory.html)</option>
+                  <option value="services">Services Page (services.html)</option>
+                  <option value="contact">Contact Page (contact.html)</option>
+                </select>
+                <button class="btn btn--primary btn--sm" onclick="AdminApp.openPageSectionModal()">
+                  <span>+ Add / Override Section</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Page Slug</th>
+                    <th>Section Identifier</th>
+                    <th>Headline / Section Title</th>
+                    <th>Content Preview</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="pages-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB: REDIRECTS ════════ -->
+        <section class="tab-panel" id="tab-redirects">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"></polyline><path d="M4 20v-7a4 4 0 0 1 4-4h12"></path></svg>
+                URL 301 &amp; 302 Redirect Rules Manager
+              </div>
+              <div class="admin-card__actions">
+                <button class="btn btn--primary btn--sm" onclick="AdminApp.openRedirectModal()">
+                  <span>+ Add Redirect Rule</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Source URL (From)</th>
+                    <th>Target URL (To)</th>
+                    <th>Status Code</th>
+                    <th>Active State</th>
+                    <th>Notes / Purpose</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="redirects-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB 8: BLOGS ════════ -->
+        <section class="tab-panel" id="tab-blogs">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">Blog Articles & Technical Guides</div>
+              <div class="admin-card__actions">
+                <button class="btn btn--primary btn--sm" onclick="AdminApp.openBlogModal()">
+                  <span>+ Write New Article</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Article Title & Excerpt</th>
+                    <th>Category</th>
+                    <th>Author</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="blogs-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB 9: MEDIA LIBRARY ════════ -->
+        <section class="tab-panel" id="tab-media">
+          <div class="admin-card" style="margin-bottom: 24px;">
+            <div class="admin-card__header">
+              <div class="admin-card__title">Upload New Image Assets</div>
+            </div>
+            <div style="padding: 24px;">
+              <label class="form-file" style="max-width: 650px; margin: 0 auto;">
+                <input type="file" multiple accept="image/*" onchange="AdminApp.handleMediaUpload(event)" />
+                <div class="form-file__label">
+                  <svg class="form-file__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  <div>
+                    <span style="font-size: 1rem; color: #ffffff;">Drop image files here or <span style="color: var(--admin-accent); text-decoration: underline;">click to browse</span></span>
+                    <div style="margin-top: 6px; font-size: 0.8rem; color: var(--admin-text-muted);">Instant Cloudflare R2 / Asset Storage (JPG, PNG, WebP)</div>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">Media Library Index</div>
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="filter-media-search" class="form-input" placeholder="Search filename..." oninput="AdminApp.filterMedia(this.value)" />
+              </div>
+            </div>
+            <div style="padding: 24px;">
+              <div class="media-grid" id="media-grid-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB 10: ACTIVITY AUDIT LOG ════════ -->
+        <section class="tab-panel" id="tab-activity">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">System Activity & Audit Log</div>
+              <button class="btn btn--secondary btn--sm" onclick="AdminApp.loadActivityLogs()">Refresh Log</button>
+            </div>
+            <div style="padding: 24px;">
+              <div class="activity-timeline" id="activity-full-timeline"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB 11: SETTINGS & SEO ════════ -->
+        <section class="tab-panel" id="tab-settings">
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">Global Company Profile, Contacts & SEO Defaults</div>
+            </div>
+            <div style="padding: 28px;">
+              <div id="settings-role-notice" class="role-restricted-banner" style="display: none;">
+                <span>🔒 Content Editor Mode: Settings are read-only for editor accounts.</span>
+              </div>
+              <form id="settings-form" onsubmit="AdminApp.handleSettingsSubmit(event)" style="max-width: 800px;">
+                <div class="form-group" style="margin-bottom: 20px;">
+                  <label class="form-label" for="setting-brand">Brand / Factory Name</label>
+                  <input type="text" id="setting-brand" class="form-input" />
+                </div>
+                <div class="form-grid" style="margin-bottom: 20px;">
+                  <div class="form-group">
+                    <label class="form-label" for="setting-email">Official Inquiries Email</label>
+                    <input type="email" id="setting-email" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setting-phone">Phone / Desk</label>
+                    <input type="text" id="setting-phone" class="form-input" />
+                  </div>
+                </div>
+                <div class="form-grid" style="margin-bottom: 20px;">
+                  <div class="form-group">
+                    <label class="form-label" for="setting-whatsapp">WhatsApp Direct Hotline</label>
+                    <input type="text" id="setting-whatsapp" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setting-moq">Default Low MOQ Baseline</label>
+                    <input type="text" id="setting-moq" class="form-input" />
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                  <label class="form-label" for="setting-address">Physical Factory / Headquarters Address</label>
+                  <input type="text" id="setting-address" class="form-input" />
+                </div>
+
+                <div style="font-size: 0.95rem; font-weight: 700; color: var(--admin-accent); margin: 28px 0 16px; border-bottom: 1px solid var(--admin-border-subtle); padding-bottom: 8px;">Social Media & Channels</div>
+                <div class="form-grid" style="margin-bottom: 24px;">
+                  <div class="form-group">
+                    <label class="form-label" for="setting-instagram">Instagram URL</label>
+                    <input type="url" id="setting-instagram" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setting-linkedin">LinkedIn URL</label>
+                    <input type="url" id="setting-linkedin" class="form-input" />
+                  </div>
+                </div>
+                <div class="form-grid" style="margin-bottom: 24px;">
+                  <div class="form-group">
+                    <label class="form-label" for="setting-youtube">YouTube URL</label>
+                    <input type="url" id="setting-youtube" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setting-twitter">Twitter / X URL</label>
+                    <input type="url" id="setting-twitter" class="form-input" />
+                  </div>
+                </div>
+
+                <div style="font-size: 0.95rem; font-weight: 700; color: var(--admin-accent); margin: 28px 0 16px; border-bottom: 1px solid var(--admin-border-subtle); padding-bottom: 8px;">SEO Defaults & Open Graph Fallback</div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                  <label class="form-label" for="setting-meta-title">Default Site Meta Title</label>
+                  <input type="text" id="setting-meta-title" class="form-input" />
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                  <label class="form-label" for="setting-meta-desc">Default Meta Description</label>
+                  <textarea id="setting-meta-desc" class="form-textarea" rows="2"></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 28px;">
+                  <label class="form-label" for="setting-og-image">Default Open Graph (OG) Image Asset</label>
+                  <div class="image-picker-field">
+                    <div class="image-picker-preview">
+                      <img id="setting-og-preview" src="assets/Streetwear/Hoodies/hoodie.jpg" onerror="this.src='../assets/Streetwear/Hoodies/hoodie.jpg'" />
+                    </div>
+                    <div class="image-picker-actions">
+                      <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn btn--secondary btn--sm" onclick="document.getElementById('setting-og-file-input').click()">📁 Choose File</button>
+                      </div>
+                      <input type="file" id="setting-og-file-input" accept="image/*" style="display: none;" onchange="AdminApp.handleSingleImageUpload(event, 'setting-og-image', 'setting-og-preview')" />
+                      <input type="text" id="setting-og-image" class="form-input" placeholder="assets/Streetwear/Hoodies/hoodie.jpg" style="font-size: 0.85rem; margin-top: 4px;" oninput="document.getElementById('setting-og-preview').src = this.value" />
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" id="btn-save-settings" class="btn btn--primary btn--lg">
+                  <span>Save Configuration Changes</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════ TAB 10: USER MANAGEMENT ════════ -->
+        <section class="tab-panel" id="tab-users">
+          <div class="admin-header-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px;">
+            <div>
+              <h1 style="font-size: 1.5rem; font-weight: 800; color: #ffffff; margin: 0;">User & Access Control</h1>
+              <p style="color: var(--admin-text-secondary); font-size: 0.88rem; margin: 4px 0 0 0;">Manage administrator accounts, content editors, and security credentials.</p>
+            </div>
+            <button class="btn btn--primary" onclick="AdminApp.openUserModal()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add New User
+            </button>
+          </div>
+
+          <div class="metric-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 24px;">
+            <div class="metric-card">
+              <div class="metric-card__header">
+                <span class="metric-card__label">Total Accounts</span>
+                <div class="metric-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+              </div>
+              <div class="metric-card__value" id="kpi-users-total">0</div>
+              <div class="metric-card__sub">Registered team members</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-card__header">
+                <span class="metric-card__label">Master Admins</span>
+                <div class="metric-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+              </div>
+              <div class="metric-card__value" id="kpi-users-admins">0</div>
+              <div class="metric-card__sub">Full administrative control</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-card__header">
+                <span class="metric-card__label">Content Editors</span>
+                <div class="metric-card__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></div>
+              </div>
+              <div class="metric-card__value" id="kpi-users-editors">0</div>
+              <div class="metric-card__sub">Catalog & Content editors</div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <div class="admin-card__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                System Users & Roles
+              </div>
+              <div style="width: 260px;">
+                <input type="text" id="users-search-input" class="form-input" placeholder="Search user name or email..." oninput="AdminApp.filterUsers(this.value)" />
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Email Address</th>
+                    <th>Role</th>
+                    <th>Created Date</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       MODALS
+       ══════════════════════════════════════════════════════════════════════ -->
+
+  <!-- ── 1. PRODUCT MODAL ── -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal-dialog modal-dialog--lg">
+      <div class="modal-header">
+        <div class="modal-title" id="product-modal-title">Add New Product Specification</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('product-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="product-form" onsubmit="AdminApp.handleProductSubmit(event)">
+        <input type="hidden" id="prod-id" />
+        <div class="modal-body" style="max-height: 80vh; overflow-y: auto; padding: 24px;">
+          
+          <!-- ── Section 1: Hero & Core Info ── -->
+          <div style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-accent); margin-bottom: 12px; border-bottom: 1px solid var(--admin-border-light); padding-bottom: 6px;">
+            1. Hero &amp; General Product Information
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="prod-name">Product Name *</label>
+              <input type="text" id="prod-name" class="form-input" placeholder="e.g. 450 GSM Heavyweight French Terry Hoodie" required oninput="AdminApp.autoGenerateProductSlug(this.value)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-slug">URL Slug *</label>
+              <input type="text" id="prod-slug" class="form-input" placeholder="e.g. heavyweight-hoodie" required />
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="prod-category">Category *</label>
+              <select id="prod-category" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-badge">Hero Badge / Sub-label</label>
+              <input type="text" id="prod-badge" class="form-input" placeholder="e.g. Heavyweight 450 GSM" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="prod-short-desc">Lead Value Proposition / Short Intro *</label>
+            <textarea id="prod-short-desc" class="form-textarea" rows="2" placeholder="e.g. From heavyweight streetwear tees to lightweight performance basics — precision cut-and-sew T-shirt production with full customization."></textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="prod-desc">Full Manufacturing Overview</label>
+            <textarea id="prod-desc" class="form-textarea" rows="3" placeholder="Detail fabric composition, stitch tolerances, wash capabilities..."></textarea>
+          </div>
+
+          <!-- ── Section 2: Production Metrics ── -->
+          <div style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-accent); margin: 24px 0 12px 0; border-bottom: 1px solid var(--admin-border-light); padding-bottom: 6px;">
+            2. Production Turnaround &amp; Metrics Banner
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="prod-moq">Lowest Minimum (MOQ)</label>
+              <input type="text" id="prod-moq" class="form-input" value="Starts from 25 Pcs" placeholder="Starts from 25 Pcs" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-sample-time">Sample Lead Time</label>
+              <input type="text" id="prod-sample-time" class="form-input" value="3–7 Days" placeholder="3–7 Days" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-bulk-time">Bulk Turnaround Time</label>
+              <input type="text" id="prod-bulk-time" class="form-input" value="10–14 Days" placeholder="10–14 Days" />
+            </div>
+          </div>
+
+          <!-- ── Section 3: Signature Highlights ── -->
+          <div style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-accent); margin: 24px 0 12px 0; border-bottom: 1px solid var(--admin-border-light); padding-bottom: 6px;">
+            3. Key Signature Features (4 Checkmarks)
+          </div>
+
+          <div class="form-group" style="margin-bottom: 10px;">
+            <input type="text" id="prod-hl-1" class="form-input" placeholder="Feature 1: e.g. Heavyweight 220–280 GSM Cotton with luxury hand-feel" />
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <input type="text" id="prod-hl-2" class="form-input" placeholder="Feature 2: e.g. Stay-Flat Ribbed Lycra Collar that prevents bacon necking" />
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <input type="text" id="prod-hl-3" class="form-input" placeholder="Feature 3: e.g. Signature Vintage Washes: Mineral wash, stone enzyme, pigment dye" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <input type="text" id="prod-hl-4" class="form-input" placeholder="Feature 4: e.g. Complete Private Labeling: Damask neck tags, care labels, polybags" />
+          </div>
+
+          <!-- ── Section 4: Technical Specifications & Build Matrix ── -->
+          <div style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-accent); margin: 24px 0 12px 0; border-bottom: 1px solid var(--admin-border-light); padding-bottom: 6px;">
+            4. Technical Specifications &amp; Build Matrix Table
+          </div>
+
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="spec-fabrics">Fabrics Available &amp; GSM Weights</label>
+            <input type="text" id="spec-fabrics" class="form-input" placeholder="e.g. 100% Combed Compact Cotton (180–280 GSM), CVC Blends, Organic Cotton" />
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="spec-washes">Specialty Finishes &amp; Washes</label>
+            <input type="text" id="spec-washes" class="form-input" placeholder="e.g. Enzyme stone wash, Mineral acid dye, Silicone soft-touch bath, Garment dye" />
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="spec-construction">Seam, Collar &amp; Pocket Construction</label>
+            <input type="text" id="spec-construction" class="form-input" placeholder="e.g. 1.25 Lycra ribbing, Twin-needle collar topstitching, Herringbone neck tape" />
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="spec-silhouettes">Fit Silhouettes &amp; Grading</label>
+            <input type="text" id="spec-silhouettes" class="form-input" placeholder="e.g. Oversized Drop-Shoulder, Boxy Vintage Cut, Athletic Fitted, Raw Cropped" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="spec-shrinkage">Shrinkage &amp; Colorfastness Standards</label>
+            <input type="text" id="spec-shrinkage" class="form-input" placeholder="e.g. Pre-shrunk fabric bath (< 3% shrinkage). Grade 4.5+ colorfastness to washing." />
+          </div>
+
+          <!-- ── Section 5: Multi-Image Product Gallery Studio ── -->
+          <div style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-accent); margin: 24px 0 12px 0; border-bottom: 1px solid var(--admin-border-light); padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
+            <span>5. Product Images &amp; Manufacturing Gallery Studio</span>
+            <span id="gallery-count-pill" class="badge badge--accent" style="font-size: 0.72rem;">0 Images</span>
+          </div>
+
+          <div class="gallery-manager" style="margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+              <span style="font-size: 0.82rem; color: #cbd5e1;">
+                Supports 8–12+ images. Drag &amp; drop to reorder. Exactly 1 image is designated as <strong style="color: var(--admin-accent);">Primary</strong>.
+              </span>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn--primary btn--sm" onclick="document.getElementById('prod-file-input').click()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  <span>Upload Images</span>
+                </button>
+                <button type="button" class="btn btn--secondary btn--sm" onclick="AdminApp.promptAddGalleryImage()">
+                  <span>+ Add URL</span>
+                </button>
+                <button type="button" class="btn btn--secondary btn--sm" style="color: #f87171;" onclick="AdminApp.clearProductGallery()">
+                  <span>Clear All</span>
+                </button>
+              </div>
+            </div>
+            
+            <input type="file" id="prod-file-input" accept="image/jpeg,image/png,image/webp,image/avif" multiple style="display: none;" onchange="AdminApp.handleProductFilesUpload(event)" />
+            <input type="file" id="prod-replace-file-input" accept="image/jpeg,image/png,image/webp,image/avif" style="display: none;" onchange="AdminApp.handleReplaceImageUpload(event)" />
+            
+            <!-- Drag & Drop Dropzone -->
+            <div class="image-dropzone" id="prod-dropzone" onclick="document.getElementById('prod-file-input').click()">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--admin-accent); margin-bottom: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <div>
+                <span style="font-size: 0.95rem; color: #ffffff;">Drag &amp; Drop images here or <span style="color: var(--admin-accent); text-decoration: underline;">browse from computer</span></span>
+                <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 4px;">PNG, JPG, WEBP, AVIF • Auto-optimized • Upload multiple files at once</div>
+              </div>
+              <div id="prod-upload-progress" style="display: none; width: 100%; max-width: 280px; margin-top: 10px;">
+                <div style="height: 4px; background: #334155; border-radius: 4px; overflow: hidden;">
+                  <div id="prod-upload-progress-bar" style="width: 0%; height: 100%; background: var(--admin-accent); transition: width 0.2s;"></div>
+                </div>
+                <div id="prod-upload-status" style="font-size: 0.75rem; color: var(--admin-accent); text-align: center; margin-top: 4px;">Optimizing image...</div>
+              </div>
+            </div>
+
+            <!-- Gallery Grid with Draggable Reorderable Tiles -->
+            <div class="gallery-studio-grid" id="prod-gallery-strip"></div>
+            <input type="hidden" id="prod-image-main" />
+          </div>
+
+          <!-- ── Section 6: Featured Case Study ── -->
+          <div style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-accent); margin: 24px 0 12px 0; border-bottom: 1px solid var(--admin-border-light); padding-bottom: 6px;">
+            6. Featured Portfolio Case Study
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="prod-cs-title">Case Study Title</label>
+              <input type="text" id="prod-cs-title" class="form-input" placeholder="e.g. Streetwear Brand 2,000-Piece Capsule Drop" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-cs-units">Units Delivered &amp; Destination</label>
+              <input type="text" id="prod-cs-units" class="form-input" placeholder="e.g. 2,000 Units (London, UK)" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="prod-cs-challenge">Production Challenge</label>
+            <textarea id="prod-cs-challenge" class="form-textarea" rows="2" placeholder="e.g. Brand required 260 GSM custom compact cotton with a specific acid wash that felt broken-in..."></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="prod-cs-execution">Manufacturing Execution</label>
+            <textarea id="prod-cs-execution" class="form-textarea" rows="2" placeholder="e.g. Executed stone enzyme washing before print application, applied soft discharge inks..."></textarea>
+          </div>
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="prod-cs-pass">QC Pass Metric</label>
+              <input type="text" id="prod-cs-pass" class="form-input" placeholder="e.g. Multi-Gate QC / Multi-Stage Inspection" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-cs-image">Case Study Photo URL</label>
+              <input type="text" id="prod-cs-image" class="form-input" placeholder="assets/Streetwear/Hoodies/hoodie.jpg" />
+            </div>
+          </div>
+
+          <!-- ── Section 7: Product-Specific FAQs ── -->
+          <div style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-accent); margin: 24px 0 12px 0; border-bottom: 1px solid var(--admin-border-light); padding-bottom: 6px;">
+            7. Product-Specific FAQs (Repeatable Accordion)
+          </div>
+
+          <div class="repeatable-group" style="margin-bottom: 16px;">
+            <div class="repeatable-group__header">
+              <span style="font-size: 0.85rem; color: #cbd5e1;">Frequently Asked Questions</span>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="AdminApp.addProductFaqRow()">+ Add FAQ Pair</button>
+            </div>
+            <div id="prod-faqs-container"></div>
+          </div>
+
+          <!-- ── Section 8: Status & Visibility ── -->
+          <div style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--admin-accent); margin: 24px 0 12px 0; border-bottom: 1px solid var(--admin-border-light); padding-bottom: 6px;">
+            8. Publishing &amp; Visibility
+          </div>
+
+          <div style="display: flex; gap: 24px; margin-top: 10px;">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #ffffff; cursor: pointer; font-weight: 600;">
+              <input type="checkbox" id="prod-featured" style="accent-color: var(--admin-accent); width: 16px; height: 16px;" />
+              Feature on Homepage Showcase
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #ffffff; cursor: pointer; font-weight: 600;">
+              <input type="checkbox" id="prod-active" checked style="accent-color: var(--admin-accent); width: 16px; height: 16px;" />
+              Product is Published &amp; Live on Website
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('product-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Product Specification</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 2. CATEGORY MODAL ── -->
+  <div class="modal-backdrop" id="category-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="category-modal-title">Add Category</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('category-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="category-form" onsubmit="AdminApp.handleCategorySubmit(event)">
+        <input type="hidden" id="cat-id" />
+        <div class="modal-body">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="cat-name">Category Name *</label>
+            <input type="text" id="cat-name" class="form-input" placeholder="e.g. Streetwear" required oninput="document.getElementById('cat-slug').value = AdminApp.slugify(this.value)" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="cat-slug">URL Slug *</label>
+            <input type="text" id="cat-slug" class="form-input" placeholder="e.g. streetwear" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="cat-image">Cover Image</label>
+            <div class="image-picker-field">
+              <div class="image-picker-preview">
+                <img id="cat-image-preview" src="assets/Streetwear/Hoodies/hoodie.jpg" onerror="this.src='../assets/Streetwear/Hoodies/hoodie.jpg'" />
+              </div>
+              <div class="image-picker-actions">
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn--secondary btn--sm" onclick="document.getElementById('cat-file-input').click()">📁 Choose File</button>
+                </div>
+                <input type="file" id="cat-file-input" accept="image/*" style="display: none;" onchange="AdminApp.handleSingleImageUpload(event, 'cat-image', 'cat-image-preview')" />
+                <input type="text" id="cat-image" class="form-input" placeholder="assets/Streetwear/Hoodies/hoodie.jpg" style="font-size: 0.85rem; margin-top: 4px;" oninput="document.getElementById('cat-image-preview').src = this.value" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="cat-desc">Description</label>
+            <textarea id="cat-desc" class="form-textarea" rows="2" placeholder="Heavyweight hoodies, vintage washed tees..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cat-order">Display Order Index</label>
+            <input type="number" id="cat-order" class="form-input" value="0" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('category-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 3. PORTFOLIO MODAL ── -->
+  <div class="modal-backdrop" id="portfolio-modal">
+    <div class="modal-dialog modal-dialog--lg">
+      <div class="modal-header">
+        <div class="modal-title" id="portfolio-modal-title">Add Case Study</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('portfolio-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="portfolio-form" onsubmit="AdminApp.handlePortfolioSubmit(event)">
+        <input type="hidden" id="port-id" />
+        <div class="modal-body">
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="port-title">Case Study Title *</label>
+              <input type="text" id="port-title" class="form-input" placeholder="e.g. Ghost Athletics FW26 Capsule" required oninput="document.getElementById('port-slug').value = AdminApp.slugify(this.value)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="port-slug">URL Slug *</label>
+              <input type="text" id="port-slug" class="form-input" required />
+            </div>
+          </div>
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="port-category">Category</label>
+              <input type="text" id="port-category" class="form-input" placeholder="Sportswear" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="port-client">Client Brand Name & City</label>
+              <input type="text" id="port-client" class="form-input" placeholder="Ghost Athletics (London, UK)" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="port-image">Case Study Cover Image</label>
+            <div class="image-picker-field">
+              <div class="image-picker-preview">
+                <img id="port-image-preview" src="assets/Streetwear/Hoodies/hoodie.jpg" onerror="this.src='../assets/Streetwear/Hoodies/hoodie.jpg'" />
+              </div>
+              <div class="image-picker-actions">
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn--secondary btn--sm" onclick="document.getElementById('port-file-input').click()">📁 Choose File</button>
+                </div>
+                <input type="file" id="port-file-input" accept="image/*" style="display: none;" onchange="AdminApp.handleSingleImageUpload(event, 'port-image', 'port-image-preview')" />
+                <input type="text" id="port-image" class="form-input" placeholder="assets/Streetwear/Hoodies/hoodie.jpg" style="font-size: 0.85rem; margin-top: 4px;" oninput="document.getElementById('port-image-preview').src = this.value" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="port-desc">Manufacturing Overview & Production Scope</label>
+            <textarea id="port-desc" class="form-textarea" rows="3" required placeholder="Describe technical specifications, unit count, timeline..."></textarea>
+          </div>
+          <div class="repeatable-group">
+            <div class="repeatable-group__header">
+              <label class="form-label" style="margin-bottom: 0;">Performance Metrics & Results</label>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="AdminApp.addPortfolioStatRow()">+ Add Metric Stat</button>
+            </div>
+            <div id="port-stats-container"></div>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="port-quote">Client Testimonial Quote</label>
+            <textarea id="port-quote" class="form-textarea" rows="2" placeholder="Bravane Industry scaled our production flawlessly with strict quality control..."></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="port-author">Quote Author & Role</label>
+            <input type="text" id="port-author" class="form-input" placeholder="Marcus Vance, Founder" />
+          </div>
+          <div style="display: flex; gap: 20px;">
+            <label style="display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600;">
+              <input type="checkbox" id="port-featured" style="accent-color: var(--admin-accent);" /> Feature on Homepage
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600;">
+              <input type="checkbox" id="port-published" checked style="accent-color: var(--admin-accent);" /> Published
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('portfolio-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Case Study</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 4. TESTIMONIAL MODAL ── -->
+  <div class="modal-backdrop" id="testimonial-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="testimonial-modal-title">Add Client Review</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('testimonial-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="testimonial-form" onsubmit="AdminApp.handleTestimonialSubmit(event)">
+        <input type="hidden" id="test-id" />
+        <div class="modal-body">
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="test-client">Client Name *</label>
+              <input type="text" id="test-client" class="form-input" placeholder="Alexander Wright" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="test-brand">Brand / Company</label>
+              <input type="text" id="test-brand" class="form-input" placeholder="Wright Athletics" />
+            </div>
+          </div>
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="test-country">Country</label>
+              <input type="text" id="test-country" class="form-input" placeholder="United Kingdom" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="test-product">Product Manufactured</label>
+              <input type="text" id="test-product" class="form-input" placeholder="Heavyweight Hoodies" />
+            </div>
+          </div>
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="test-type">Review Type</label>
+              <select id="test-type" class="form-select" onchange="AdminApp.toggleTestimonialType(this.value)">
+                <option value="quote">Quote / Text Review</option>
+                <option value="video">Video Embed / Link</option>
+                <option value="image">Screenshot Image Review</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="test-rating">Star Rating</label>
+              <select id="test-rating" class="form-select">
+                <option value="5">★★★★★ (5 Stars)</option>
+                <option value="4">★★★★☆ (4 Stars)</option>
+                <option value="3">★★★☆☆ (3 Stars)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" id="test-video-group" style="display: none; margin-bottom: 16px;">
+            <label class="form-label" for="test-video-url">Video Embed URL (YouTube/Vimeo)</label>
+            <input type="text" id="test-video-url" class="form-input" placeholder="https://www.youtube.com/embed/... or https://wa.me/..." />
+          </div>
+          <div class="form-group" id="test-image-group" style="display: none; margin-bottom: 16px;">
+            <label class="form-label" for="test-image-url">Screenshot Review Image</label>
+            <div class="image-picker-field">
+              <div class="image-picker-preview">
+                <img id="test-image-preview" src="assets/Streetwear/Hoodies/hoodie.jpg" onerror="this.src='../assets/Streetwear/Hoodies/hoodie.jpg'" />
+              </div>
+              <div class="image-picker-actions">
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn--secondary btn--sm" onclick="document.getElementById('test-file-input').click()">📁 Choose File</button>
+                </div>
+                <input type="file" id="test-file-input" accept="image/*" style="display: none;" onchange="AdminApp.handleSingleImageUpload(event, 'test-image-url', 'test-image-preview')" />
+                <input type="text" id="test-image-url" class="form-input" placeholder="assets/..." style="font-size: 0.85rem; margin-top: 4px;" oninput="document.getElementById('test-image-preview').src = this.value" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="test-quote">Client Review Text</label>
+            <textarea id="test-quote" class="form-textarea" rows="3" placeholder="We have partnered with Bravane Industry for over 3 years..."></textarea>
+          </div>
+          <label style="display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600;">
+            <input type="checkbox" id="test-featured" checked style="accent-color: var(--admin-accent);" /> Feature on Homepage
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('testimonial-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Testimonial</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 5. FAQ MODAL ── -->
+  <div class="modal-backdrop" id="faq-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="faq-modal-title">Add FAQ</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('faq-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="faq-form" onsubmit="AdminApp.handleFaqSubmit(event)">
+        <input type="hidden" id="faq-id" />
+        <div class="modal-body">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="faq-question">Question *</label>
+            <input type="text" id="faq-question" class="form-input" placeholder="What is your MOQ?" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="faq-answer">Answer *</label>
+            <textarea id="faq-answer" class="form-textarea" rows="4" placeholder="Our MOQ is 25 pcs..." required></textarea>
+          </div>
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="faq-category">Category</label>
+              <input type="text" id="faq-category" class="form-input" value="General" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="faq-page">Assigned Page Attachment</label>
+              <select id="faq-page" class="form-select">
+                <option value="global">Global FAQ Hub</option>
+                <option value="streetwear">Streetwear Category Page</option>
+                <option value="sportswear">Sportswear Category Page</option>
+                <option value="workwear">Workwear Category Page</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="faq-order">Display Order</label>
+              <input type="number" id="faq-order" class="form-input" value="0" />
+            </div>
+            <div style="display: flex; align-items: flex-end; padding-bottom: 10px;">
+              <label style="display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600;">
+                <input type="checkbox" id="faq-active" checked style="accent-color: var(--admin-accent);" /> Active & Visible
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('faq-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save FAQ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 6. BLOG MODAL ── -->
+  <div class="modal-backdrop" id="blog-modal">
+    <div class="modal-dialog modal-dialog--lg">
+      <div class="modal-header">
+        <div class="modal-title" id="blog-modal-title">Write New Article</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('blog-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="blog-form" onsubmit="AdminApp.handleBlogSubmit(event)">
+        <input type="hidden" id="blog-id" />
+        <div class="modal-body">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="blog-title">Article Title *</label>
+            <input type="text" id="blog-title" class="form-input" placeholder="e.g. Complete Apparel Manufacturing Cost Guide" required />
+          </div>
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="blog-category">Category</label>
+              <input type="text" id="blog-category" class="form-input" value="Manufacturing" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="blog-author">Author</label>
+              <input type="text" id="blog-author" class="form-input" value="Araiz Maqsood" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="blog-read-time">Read Time</label>
+              <input type="text" id="blog-read-time" class="form-input" value="5 min read" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="blog-cover">Cover Image</label>
+            <div class="image-picker-field">
+              <div class="image-picker-preview">
+                <img id="blog-cover-preview" src="assets/Streetwear/Hoodies/hoodie.jpg" onerror="this.src='../assets/Streetwear/Hoodies/hoodie.jpg'" />
+              </div>
+              <div class="image-picker-actions">
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn--secondary btn--sm" onclick="document.getElementById('blog-file-input').click()">📁 Choose File</button>
+                </div>
+                <input type="file" id="blog-file-input" accept="image/*" style="display: none;" onchange="AdminApp.handleSingleImageUpload(event, 'blog-cover', 'blog-cover-preview')" />
+                <input type="text" id="blog-cover" class="form-input" placeholder="assets/Streetwear/Hoodies/hoodie.jpg" style="font-size: 0.85rem; margin-top: 4px;" oninput="document.getElementById('blog-cover-preview').src = this.value" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="blog-excerpt">Short Summary / Excerpt</label>
+            <input type="text" id="blog-excerpt" class="form-input" placeholder="Brief summary of the article..." />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="blog-content">Article Content (Markdown Supported) *</label>
+            <textarea id="blog-content" class="form-textarea" rows="8" placeholder="Full article body content..." required></textarea>
+          </div>
+          <label style="display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600;">
+            <input type="checkbox" id="blog-published" checked style="accent-color: var(--admin-accent);" /> Publish Immediately
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('blog-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save & Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 7. CRM INQUIRY DETAILS & WORKFLOW MODAL ── -->
+  <div class="modal-backdrop" id="inquiry-modal">
+    <div class="modal-dialog modal-dialog--lg">
+      <div class="modal-header">
+        <div class="modal-title" style="display: flex; align-items: center; gap: 10px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <span>Lead CRM &amp; Manufacturing Quotation Pipeline</span>
+        </div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('inquiry-modal').classList.remove('open')">✕</button>
+      </div>
+      <div class="modal-body" style="max-height: 80vh; overflow-y: auto; padding: 24px;">
+        <input type="hidden" id="inq-modal-id" />
+        
+        <!-- Pipeline Status Buttons Bar -->
+        <div style="background: #0b1120; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--admin-border-medium); margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <label class="form-label" style="font-size: 0.8rem; text-transform: uppercase; color: var(--admin-accent); margin: 0;">Update Deal Stage</label>
+            <span id="inq-modal-stage-badge" class="badge badge--accent">New</span>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn--secondary btn--sm" id="stage-btn-new" onclick="AdminApp.setInquiryModalStatus('new')">1. New Lead</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="stage-btn-reviewed" onclick="AdminApp.setInquiryModalStatus('reviewed')">2. In Review</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="stage-btn-contacted" onclick="AdminApp.setInquiryModalStatus('contacted')">3. Contacted</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="stage-btn-qualified" onclick="AdminApp.setInquiryModalStatus('qualified')">4. Qualified</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="stage-btn-negotiating" onclick="AdminApp.setInquiryModalStatus('negotiating')">5. Negotiating</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="stage-btn-converted" style="color: #34d399;" onclick="AdminApp.setInquiryModalStatus('converted')">✓ Won / Converted</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="stage-btn-closed" style="color: #f87171;" onclick="AdminApp.setInquiryModalStatus('closed')">✕ Closed / Lost</button>
+          </div>
+        </div>
+
+        <!-- 1-Click Fast Action Channels (WhatsApp / Email / Copy) -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px;">
+          <a id="inq-modal-wa-btn" href="#" target="_blank" class="btn btn--primary btn--sm" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #22c55e; border-color: #22c55e; color: #fff;">
+            <span>💬 Chat on WhatsApp</span>
+          </a>
+          <a id="inq-modal-email-btn" href="#" class="btn btn--secondary btn--sm" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>✉ Send Official Quote Email</span>
+          </a>
+          <button type="button" class="btn btn--secondary btn--sm" onclick="AdminApp.copyLeadSummaryToClipboard()">
+            <span>📋 Copy Lead Specs</span>
+          </button>
+        </div>
+
+        <!-- Email Notification Delivery Status Card -->
+        <div style="display: flex; justify-content: space-between; align-items: center; background: #0b1120; padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--admin-border-medium); margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 1.4rem;">📬</span>
+            <div>
+              <div style="font-size: 0.72rem; color: var(--admin-text-meta); text-transform: uppercase; font-weight: 700;">Business Email Notification</div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-top: 3px;">
+                <span id="inq-modal-email-status-badge" class="badge">Checking...</span>
+                <span id="inq-modal-email-time" style="font-size: 0.78rem; color: #94a3b8;"></span>
+              </div>
+              <div id="inq-modal-email-err" style="font-size: 0.75rem; color: #f87171; margin-top: 3px; display: none;"></div>
+            </div>
+          </div>
+          <button type="button" id="inq-modal-resend-btn" class="btn btn--secondary btn--sm" style="display: inline-flex; align-items: center; gap: 6px;" onclick="AdminApp.resendInquiryNotificationEmail()">
+            <span>🔄 Resend Notification Email</span>
+          </button>
+        </div>
+
+        <!-- Lead & Buyer Profile Grid -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; background: #0b1120; padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--admin-border-medium);">
+          <div>
+            <div style="font-size: 0.72rem; color: var(--admin-text-meta); text-transform: uppercase; font-weight: 700;">Client / Contact</div>
+            <strong id="inq-modal-name" style="font-size: 0.95rem; color: #ffffff; display: block; margin-top: 2px;"></strong>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; color: var(--admin-text-meta); text-transform: uppercase; font-weight: 700;">Brand / Company</div>
+            <strong id="inq-modal-company" style="font-size: 0.95rem; color: #ffffff; display: block; margin-top: 2px;"></strong>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; color: var(--admin-text-meta); text-transform: uppercase; font-weight: 700;">Market &amp; Country</div>
+            <strong id="inq-modal-country" style="font-size: 0.95rem; color: #ffffff; display: block; margin-top: 2px;"></strong>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; color: var(--admin-text-meta); text-transform: uppercase; font-weight: 700;">Email Address</div>
+            <a id="inq-modal-email" href="" style="color: var(--admin-accent); font-size: 0.9rem; font-weight: 600; text-decoration: underline;"></a>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; color: var(--admin-text-meta); text-transform: uppercase; font-weight: 700;">Phone / WhatsApp</div>
+            <strong id="inq-modal-phone" style="font-size: 0.9rem; color: #ffffff; display: block; margin-top: 2px;"></strong>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; color: var(--admin-text-meta); text-transform: uppercase; font-weight: 700;">Estimated MOQ</div>
+            <strong id="inq-modal-quantity" style="font-size: 0.9rem; color: var(--admin-accent); display: block; margin-top: 2px;"></strong>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; color: var(--admin-text-meta); text-transform: uppercase; font-weight: 700;">Product Interest</div>
+            <strong id="inq-modal-category" style="font-size: 0.9rem; color: #ffffff; display: block; margin-top: 2px;"></strong>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; color: var(--admin-text-meta); text-transform: uppercase; font-weight: 700;">Lead Type / Source</div>
+            <strong id="inq-modal-source" style="font-size: 0.85rem; color: #94a3b8; display: block; margin-top: 2px;"></strong>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; color: var(--admin-text-meta); text-transform: uppercase; font-weight: 700;">Landing Page / UTM</div>
+            <span id="inq-modal-utm" style="font-size: 0.78rem; color: #64748b; font-family: monospace;"></span>
+          </div>
+        </div>
+
+        <!-- Buyer Message & Custom Specs -->
+        <div style="margin-bottom: 20px;">
+          <div style="font-size: 0.8rem; color: var(--admin-text-secondary); margin-bottom: 6px; font-weight: 700;">Manufacturing Requirements &amp; Message</div>
+          <div id="inq-modal-message" style="background: #0b1120; padding: 14px; border-radius: var(--radius-sm); font-size: 0.88rem; line-height: 1.6; border: 1px solid var(--admin-border-medium); white-space: pre-wrap; color: #ffffff;"></div>
+        </div>
+
+        <!-- Uploaded Tech Pack / File -->
+        <div style="margin-bottom: 20px;">
+          <div style="font-size: 0.8rem; color: var(--admin-text-secondary); margin-bottom: 6px; font-weight: 700;">Attached Tech Pack / Design Artwork</div>
+          <div id="inq-modal-file-wrap"></div>
+        </div>
+
+        <!-- Follow-up Scheduling & Sales Representative Assignment -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; background: #0b1120; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--admin-border-medium);">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="inq-modal-followup" style="font-size: 0.82rem;">📅 Scheduled Follow-up Date</label>
+            <input type="date" id="inq-modal-followup" class="form-input" />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="inq-modal-assigned" style="font-size: 0.82rem;">👤 Assigned Sales Representative</label>
+            <select id="inq-modal-assigned" class="form-select"></select>
+          </div>
+        </div>
+
+        <!-- Internal Notes & Production Quotation Remarks -->
+        <div style="margin-bottom: 20px;">
+          <label class="form-label" for="inq-modal-notes" style="font-size: 0.82rem;">🔒 Internal Factory &amp; Sales Remarks (Private to Admin)</label>
+          <textarea id="inq-modal-notes" class="form-textarea" rows="3" placeholder="Add fabric pricing estimates, sampling notes, buyer credit terms, conversation history..."></textarea>
+        </div>
+
+        <!-- Activity Audit History -->
+        <div>
+          <div style="font-size: 0.8rem; color: var(--admin-text-secondary); margin-bottom: 6px; font-weight: 700;">Status Transition &amp; Activity Log</div>
+          <div id="inq-modal-history" style="background: #0b1120; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--admin-border-medium); font-size: 0.8rem; max-height: 140px; overflow-y: auto;"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--secondary" onclick="document.getElementById('inquiry-modal').classList.remove('open')">Close</button>
+        <button type="button" class="btn btn--primary" onclick="AdminApp.saveInquiryCRM()">Save CRM Deal Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 8. SERVICES & CAPABILITIES MODAL ── -->
+  <div class="modal-backdrop" id="service-modal">
+    <div class="modal-dialog modal-dialog--lg">
+      <div class="modal-header">
+        <div class="modal-title" id="service-modal-title">Add Manufacturing Service</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('service-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="service-form" onsubmit="AdminApp.handleServiceSubmit(event)">
+        <input type="hidden" id="srv-id" />
+        <div class="modal-body" style="max-height: 80vh; overflow-y: auto; padding: 24px;">
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="srv-name">Service Name *</label>
+              <input type="text" id="srv-name" class="form-input" placeholder="e.g. Custom Cut &amp; Sew Manufacturing" required oninput="document.getElementById('srv-slug').value = AdminApp.slugify(this.value)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="srv-slug">URL Slug *</label>
+              <input type="text" id="srv-slug" class="form-input" placeholder="e.g. cut-and-sew" required />
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="srv-icon">Icon Class (FontAwesome / SVG)</label>
+              <input type="text" id="srv-icon" class="form-input" placeholder="fas fa-cut" value="fas fa-tshirt" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="srv-order">Display Order Index</label>
+              <input type="number" id="srv-order" class="form-input" value="0" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="srv-short-desc">Short Lead Description *</label>
+            <textarea id="srv-short-desc" class="form-textarea" rows="2" placeholder="Precision pattern making, grading, and bulk garment production..." required></textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="srv-full-desc">Full Service Overview</label>
+            <textarea id="srv-full-desc" class="form-textarea" rows="4" placeholder="Detailed machinery specs, factory capacity, quality checkpoints..."></textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="srv-image">Service Image URL</label>
+            <div class="image-picker-field">
+              <div class="image-picker-preview">
+                <img id="srv-image-preview" src="assets/Streetwear/Hoodies/hoodie.jpg" onerror="this.src='../assets/Streetwear/Hoodies/hoodie.jpg'" />
+              </div>
+              <div class="image-picker-actions">
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn--secondary btn--sm" onclick="document.getElementById('srv-file-input').click()">📁 Choose File</button>
+                </div>
+                <input type="file" id="srv-file-input" accept="image/*" style="display: none;" onchange="AdminApp.handleSingleImageUpload(event, 'srv-image', 'srv-image-preview')" />
+                <input type="text" id="srv-image" class="form-input" placeholder="assets/Streetwear/Hoodies/hoodie.jpg" style="font-size: 0.85rem; margin-top: 4px;" oninput="document.getElementById('srv-image-preview').src = this.value" />
+              </div>
+            </div>
+          </div>
+
+          <div class="repeatable-group" style="margin-bottom: 16px;">
+            <div class="repeatable-group__header">
+              <label class="form-label" style="margin-bottom: 0;">Service Key Capabilities &amp; Features</label>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="AdminApp.addServiceFeatureRow()">+ Add Feature</button>
+            </div>
+            <div id="srv-features-container"></div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="srv-meta-title">SEO Meta Title</label>
+              <input type="text" id="srv-meta-title" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="srv-meta-desc">SEO Meta Description</label>
+              <input type="text" id="srv-meta-desc" class="form-input" />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 20px;">
+            <label style="display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600;">
+              <input type="checkbox" id="srv-active" checked style="accent-color: var(--admin-accent);" /> Active &amp; Live on Services Page
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('service-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 9. PAGE SECTION CONTENT MODAL ── -->
+  <div class="modal-backdrop" id="page-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="page-modal-title">Edit Page Section Content</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('page-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="page-form" onsubmit="AdminApp.handlePageSectionSubmit(event)">
+        <div class="modal-body">
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="page-slug-input">Target Page *</label>
+              <select id="page-slug-input" class="form-select" required>
+                <option value="home">Home (index.html)</option>
+                <option value="about">About (about.html)</option>
+                <option value="factory">Factory (factory.html)</option>
+                <option value="services">Services (services.html)</option>
+                <option value="contact">Contact (contact.html)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="page-section-key">Section Key *</label>
+              <input type="text" id="page-section-key" class="form-input" placeholder="e.g. hero, factory_stats, moq_banner" required />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="page-section-title">Headline / Section Title</label>
+            <input type="text" id="page-section-title" class="form-input" placeholder="e.g. OEM / ODM Manufacturing Hub" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="page-section-content">Section Structured Content (JSON / Text)</label>
+            <textarea id="page-section-content" class="form-textarea" rows="6" placeholder='{"heading": "Premium Cut & Sew", "subheading": "25 pc MOQ"}' required></textarea>
+          </div>
+          <label style="display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600;">
+            <input type="checkbox" id="page-section-visible" checked style="accent-color: var(--admin-accent);" /> Visible on Live Site
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('page-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Section Content</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 10. REDIRECT RULE MODAL ── -->
+  <div class="modal-backdrop" id="redirect-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="redirect-modal-title">Add 301 / 302 Redirect Rule</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('redirect-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="redirect-form" onsubmit="AdminApp.handleRedirectSubmit(event)">
+        <input type="hidden" id="redirect-id" />
+        <div class="modal-body">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="redirect-source">Source Path (Old URL) *</label>
+            <input type="text" id="redirect-source" class="form-input" placeholder="/old-category/hoodies.html or /shop" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="redirect-target">Target Path (New URL) *</label>
+            <input type="text" id="redirect-target" class="form-input" placeholder="/products/hoodies.html or /categories.html" required />
+          </div>
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="redirect-code">HTTP Status Code</label>
+              <select id="redirect-code" class="form-select">
+                <option value="301">301 - Permanent Redirect (Recommended for SEO)</option>
+                <option value="302">302 - Temporary Redirect</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: flex-end; padding-bottom: 10px;">
+              <label style="display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600;">
+                <input type="checkbox" id="redirect-active" checked style="accent-color: var(--admin-accent);" /> Active Rule
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="redirect-notes">Internal Note / SEO Reason</label>
+            <input type="text" id="redirect-notes" class="form-input" placeholder="e.g. Migrated streetwear landing page to new hierarchy" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('redirect-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Redirect Rule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 11. USER ADD / EDIT MODAL (RBAC 4-TIER) ── -->
+  <div class="modal-backdrop" id="user-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="user-modal-title">Add System User &amp; Assign Role</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('user-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="user-form" onsubmit="AdminApp.handleUserSubmit(event)">
+        <input type="hidden" id="user-modal-id" />
+        <div class="modal-body">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="user-modal-name">Full Name *</label>
+            <input type="text" id="user-modal-name" class="form-input" placeholder="e.g. Alex Morgan" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="user-modal-email">Email Address *</label>
+            <input type="email" id="user-modal-email" class="form-input" placeholder="sales@bravaneindustry.com" required autocomplete="email" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="user-modal-role">Role &amp; Permissions (RBAC) *</label>
+            <select id="user-modal-role" class="form-select" required>
+              <option value="admin">Master Administrator (Full Superadmin Access)</option>
+              <option value="sales_manager">Sales Manager (CRM Leads, Quotes, Follow-ups)</option>
+              <option value="content_manager">Content Manager (Products, Services, Blog, Media)</option>
+              <option value="seo_manager">SEO &amp; Growth Manager (Redirects, Meta, Copy)</option>
+            </select>
+          </div>
+          <div class="form-group" id="user-modal-pwd-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="user-modal-password" id="user-modal-pwd-label">Password * (Min 6 characters)</label>
+            <input type="password" id="user-modal-password" class="form-input" placeholder="••••••••" minlength="6" autocomplete="new-password" />
+            <small id="user-modal-pwd-hint" style="color: var(--admin-text-meta); display: none; margin-top: 4px; font-size: 0.75rem;">Leave blank to keep existing password unchanged.</small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('user-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save User Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 9. ADMIN RESET USER PASSWORD MODAL ── -->
+  <div class="modal-backdrop" id="user-reset-pwd-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">Reset User Password</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('user-reset-pwd-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="user-reset-pwd-form" onsubmit="AdminApp.handleAdminResetUserPassword(event)">
+        <input type="hidden" id="reset-user-id" />
+        <div class="modal-body">
+          <p style="color: #cbd5e1; font-size: 0.88rem; margin-bottom: 16px;">
+            Resetting password for: <strong id="reset-user-display" style="color: var(--admin-accent);"></strong>
+          </p>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="reset-user-new-password">New Password * (Min 6 chars)</label>
+            <input type="password" id="reset-user-new-password" class="form-input" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="reset-user-confirm-password">Confirm New Password *</label>
+            <input type="password" id="reset-user-confirm-password" class="form-input" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('user-reset-pwd-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Set New Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 10. CHANGE MY PASSWORD MODAL (SELF-SERVICE) ── -->
+  <div class="modal-backdrop" id="change-my-pwd-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">Change Account Password</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('change-my-pwd-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="change-my-pwd-form" onsubmit="AdminApp.handleChangeMyPassword(event)">
+        <div class="modal-body">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="my-current-password">Current Password *</label>
+            <input type="password" id="my-current-password" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="my-new-password">New Password * (Min 6 chars)</label>
+            <input type="password" id="my-new-password" class="form-input" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="my-confirm-password">Confirm New Password *</label>
+            <input type="password" id="my-confirm-password" class="form-input" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('change-my-pwd-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 11. IMAGE ALT TEXT & SEO MODAL ── -->
+  <div class="modal-backdrop" id="image-alt-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">Edit Image Description &amp; B2B Alt Text</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('image-alt-modal').classList.remove('open')">✕</button>
+      </div>
+      <form id="image-alt-form" onsubmit="AdminApp.handleSaveImageAlt(event)">
+        <input type="hidden" id="alt-modal-img-index" />
+        <div class="modal-body">
+          <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 16px;">
+            <img id="alt-modal-preview" src="" alt="Alt text preview thumbnail" style="width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--admin-border-medium);" />
+            <div>
+              <div style="font-size: 0.9rem; font-weight: 700; color: #ffffff;" id="alt-modal-filename">Image Asset</div>
+              <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 2px;">Descriptive alt text enhances SEO and international buyers' accessibility.</div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="alt-modal-input">Descriptive Alt Text / View Title *</label>
+            <input type="text" id="alt-modal-input" class="form-input" placeholder="e.g. Heavyweight 450 GSM Hoodie - Flat Lay Front View" required />
+            <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 4px;">Suggestions: "Front View", "Back View", "Fabric Detail 450 GSM", "Close-up Collar Stitching", "Pantone Dye Sample"</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" onclick="document.getElementById('image-alt-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Alt Description</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── 12. HIGH-RES IMAGE LIGHTBOX PREVIEW MODAL ── -->
+  <div class="modal-backdrop" id="image-preview-modal" onclick="if(event.target === this) this.classList.remove('open')">
+    <div class="modal-dialog modal-dialog--lg" style="max-width: 900px; background: rgba(15, 23, 42, 0.98); border: 1px solid var(--admin-border-subtle);">
+      <div class="modal-header" style="border-bottom: 1px solid var(--admin-border-subtle); padding: 14px 20px;">
+        <div class="modal-title" id="preview-modal-title">High-Resolution Asset Preview</div>
+        <button type="button" class="btn-logout" onclick="document.getElementById('image-preview-modal').classList.remove('open')">✕</button>
+      </div>
+      <div class="modal-body" style="padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px;">
+        <img id="preview-modal-img" src="" alt="High-resolution asset preview" style="max-width: 100%; max-height: 70vh; object-fit: contain; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);" />
+        <div id="preview-modal-caption" style="margin-top: 14px; font-size: 0.88rem; color: #cbd5e1; text-align: center;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,832 @@
+[
+  {
+    "file": "./404.html",
+    "title": [
+      "Page Not Found | Bravane Industry"
+    ],
+    "h1": [
+      "\n          Page Not Found\n        "
+    ],
+    "canonical": [],
+    "description": [
+      "The page you requested could not be located. Browse Bravane Industry custom apparel manufacturing categories or contact our production desk."
+    ],
+    "robots": [
+      "noindex, follow"
+    ]
+  },
+  {
+    "file": "./about.html",
+    "title": [
+      "About Us — Our Manufacturing Philosophy | Bravane Industry"
+    ],
+    "h1": [
+      "\n          Custom Apparel Manufacturing Built on Engineering Precision & Trust\n        "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/about"
+    ],
+    "description": [
+      "Learn about Bravane Industry — a specialized B2B clothing manufacturer serving global brands with custom Sportswear, Streetwear, Gymwear, and Safetywear production."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./admin/index.html",
+    "title": [
+      "Enterprise Admin Dashboard | Bravane Industry Management System"
+    ],
+    "h1": [
+      "User & Access Control"
+    ],
+    "canonical": [],
+    "description": [],
+    "robots": [
+      "noindex, nofollow"
+    ]
+  },
+  {
+    "file": "./admin/login.html",
+    "title": [
+      "Admin Portal Login | Bravane Industry Cloudflare Management"
+    ],
+    "h1": [],
+    "canonical": [],
+    "description": [],
+    "robots": [
+      "noindex, nofollow"
+    ]
+  },
+  {
+    "file": "./blog/apparel-manufacturing-cost-guide.html",
+    "title": [
+      "How Much Does Apparel Manufacturing Cost? Complete 2025 B2B Price & BOM Breakdown | Bravane Industry"
+    ],
+    "h1": [
+      "How Much Does Apparel Manufacturing Cost? Complete B2B Price & BOM Breakdown"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/apparel-manufacturing-cost-guide"
+    ],
+    "description": [
+      "Comprehensive guide to apparel manufacturing costs. Learn how factories calculate Bill of Materials (BOM), fabric consumption, cutting/stitching labor, and MOQ volume price curves."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./blog/how-to-choose-a-sportswear-manufacturer.html",
+    "title": [
+      "How to Choose a Sportswear Manufacturer | Bravane Industry"
+    ],
+    "h1": [
+      "How to Choose a Sportswear Manufacturer: Performance Fabrics, Sublimation &amp; Teamwear QC"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/how-to-choose-a-sportswear-manufacturer"
+    ],
+    "description": [
+      "Guide to choosing a reliable sportswear manufacturer for custom team jerseys, tracksuits, and athletic wear. Fabrics, sublimation printing, and quality control."
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large"
+    ]
+  },
+  {
+    "file": "./blog/how-to-choose-a-streetwear-manufacturer.html",
+    "title": [
+      "How to Choose a Streetwear Manufacturer | Bravane Industry"
+    ],
+    "h1": [
+      "How to Choose a Streetwear Manufacturer for High-End Drops &amp; Heavyweight Apparel"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/how-to-choose-a-streetwear-manufacturer"
+    ],
+    "description": [
+      "Find out what to look for in a custom streetwear manufacturer: 400+ GSM French terry fleece, drop-shoulder patterns, custom washes, and 3D puff printing."
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large"
+    ]
+  },
+  {
+    "file": "./blog/how-to-find-a-clothing-manufacturer.html",
+    "title": [
+      "How to Find a Clothing Manufacturer: B2B Sourcing Guide | Bravane Industry"
+    ],
+    "h1": [
+      "How to Find a Clothing Manufacturer for Your Brand: The Ultimate B2B Sourcing Playbook"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/how-to-find-a-clothing-manufacturer"
+    ],
+    "description": [
+      "Step-by-step guide to finding and vetting verified custom apparel manufacturers. Learn OEM vs ODM, inquiry checklists, and avoid sampling delays."
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large"
+    ]
+  },
+  {
+    "file": "./blog/how-to-find-a-gymwear-manufacturer.html",
+    "title": [
+      "How to Find a Gymwear Manufacturer | Bravane Industry"
+    ],
+    "h1": [
+      "How to Find a Gymwear Manufacturer for Your Fitness &amp; Bodybuilding Brand"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/how-to-find-a-gymwear-manufacturer"
+    ],
+    "description": [
+      "Key guide to manufacturing fitness apparel: bodybuilding pump covers, gym shorts, compression gear, fabric breathability, and low MOQ private labeling."
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large"
+    ]
+  },
+  {
+    "file": "./blog/how-to-find-a-private-label-activewear-manufacturer.html",
+    "title": [
+      "Redirecting to Gymwear Manufacturing Guide — Bravane Industry"
+    ],
+    "h1": [],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/how-to-find-a-gymwear-manufacturer"
+    ],
+    "description": [],
+    "robots": [
+      "noindex, follow"
+    ]
+  },
+  {
+    "file": "./blog/how-to-start-a-clothing-brand-small-production-run.html",
+    "title": [
+      "How to Start a Clothing Brand with Small Production Runs | Bravane Industry"
+    ],
+    "h1": [
+      "How to Start a Clothing Brand With a Small Production Run: Practical Steps &amp; Budgeting"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/how-to-start-a-clothing-brand-small-production-run"
+    ],
+    "description": [
+      "Practical guide on launching a fashion brand with small batch production. Learn realistic budgeting, core SKU selection, and sample testing protocols."
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large"
+    ]
+  },
+  {
+    "file": "./blog/low-moq-clothing-manufacturers-guide.html",
+    "title": [
+      "Low MOQ Clothing Manufacturers: Complete Guide | Bravane Industry"
+    ],
+    "h1": [
+      "Low MOQ Clothing Manufacturers: A Complete Guide for Startups &amp; Scaling Brands"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/low-moq-clothing-manufacturers-guide"
+    ],
+    "description": [
+      "Learn how low MOQ apparel manufacturing works, why factories set minimums, and how to launch capsule collections with low inventory risk starting from 25 pcs."
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large"
+    ]
+  },
+  {
+    "file": "./blog/private-label-vs-custom-clothing-manufacturing.html",
+    "title": [
+      "Private Label vs Custom Cut and Sew Manufacturing | Bravane Industry"
+    ],
+    "h1": [
+      "Private Label vs. Custom Clothing Manufacturing: What's the Difference for Fashion Brands?"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/private-label-vs-custom-clothing-manufacturing"
+    ],
+    "description": [
+      "Compare private label vs full custom apparel manufacturing. Learn the pros, cons, costs, lead times, and MOQs of each production model for fashion brands."
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large"
+    ]
+  },
+  {
+    "file": "./blog/screen-printing-vs-dtf-vs-sublimation.html",
+    "title": [
+      "Screen Printing vs DTF vs Sublimation: Complete Decoration Comparison | Bravane Industry"
+    ],
+    "h1": [
+      "Screen Printing vs DTF vs Sublimation: Which Decoration Method is Best for Your Brand?"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/screen-printing-vs-dtf-vs-sublimation"
+    ],
+    "description": [
+      "Compare Screen Printing vs Direct-to-Film (DTF) vs All-Over Sublimation. Hand-feel, wash durability, cost per unit, MOQ thresholds, and fabric compatibility."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./blog/tech-pack-guide-for-clothing-brands.html",
+    "title": [
+      "How to Create a Production-Ready Apparel Tech Pack: Step-by-Step Guide | Bravane Industry"
+    ],
+    "h1": [
+      "How to Create a Production-Ready Apparel Tech Pack: Step-by-Step Guide"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog/tech-pack-guide-for-clothing-brands"
+    ],
+    "description": [
+      "Learn how to build a production-ready apparel tech pack. Master flat CAD sketches, Points of Measurement (POM), Bill of Materials, and size grading specs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./blog.html",
+    "title": [
+      "Apparel Manufacturing & Sourcing Insights | Bravane Industry Blog"
+    ],
+    "h1": [
+      "Apparel Sourcing & Manufacturing Insights"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/blog"
+    ],
+    "description": [
+      "Expert guides on apparel manufacturing costs, tech pack creation, fabric GSM selection, and printing techniques from professional garment engineers."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./categories/gymwear.html",
+    "title": [
+      "\n    Custom Gymwear Manufacturer | Bodybuilding, Lifting & Fitness Apparel — Bravane Industry\n  "
+    ],
+    "h1": [
+      "\n          Custom Gymwear & High-Intensity Fitness Apparel Manufacturing\n        "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/categories/gymwear"
+    ],
+    "description": [
+      "Bravane Industry is a specialized custom gymwear manufacturer. 2-in-1 shorts, deep-cut stringers, pump covers, tapered joggers, anti-odor fabrics, and low MOQ."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./categories/safetywear.html",
+    "title": [
+      "\n      Custom Safetywear Manufacturer | Hi-Vis, Workwear & PPE Apparel — Bravane Industry\n    "
+    ],
+    "h1": [
+      "\n            Custom Safetywear & Industrial Protective Apparel Manufacturing\n          "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/categories/safetywear"
+    ],
+    "description": [
+      "Bravane Industry is a custom safetywear and industrial workwear manufacturer. High-visibility vests, heavy-duty coveralls, reinforced work pants, low MOQ from 25 pcs, and worldwide export."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./categories/sportswear.html",
+    "title": [
+      "\n      Custom Sportswear Manufacturer | Teamwear & Athletic Apparel — Bravane Industry\n    "
+    ],
+    "h1": [
+      "\n            Custom Sportswear & Athletic Teamwear Manufacturing\n          "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/categories/sportswear"
+    ],
+    "description": [
+      "Bravane Industry manufactures custom technical sportswear for sports teams, athletic brands, and clubs. Dye sublimation, performance mesh, flatlock seams, and low MOQ."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./categories/streetwear.html",
+    "title": [
+      "\n      Custom Streetwear Manufacturer | Heavyweight Hoodies, Tees & Joggers — Bravane Industry\n    "
+    ],
+    "h1": [
+      "\n            Custom Streetwear & Contemporary Apparel Manufacturing\n          "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/categories/streetwear"
+    ],
+    "description": [
+      "Bravane Industry is a premier custom streetwear manufacturer. Heavyweight french terry hoodies (400-500 GSM), boxy tees, vintage washes, puff print, and 3D embroidery."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./categories.html",
+    "title": [
+      "Apparel Manufacturing Categories | Streetwear, Sportswear, Gymwear & Safetywear — Bravane Industry"
+    ],
+    "h1": [
+      "\n          Custom Apparel Manufacturing Across Four Core Categories\n        "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/categories"
+    ],
+    "description": [
+      "Explore Bravane Industry's specialized apparel manufacturing categories: Streetwear, Sportswear, Gymwear, and Safetywear. Low MOQ from 25 pcs and global export."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./contact.html",
+    "title": [
+      "Request a Manufacturing Quote &amp; Samples | Bravane Industry"
+    ],
+    "h1": [
+      "Request a Free Manufacturing Quote"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/contact"
+    ],
+    "description": [
+      "Request a factory-direct apparel manufacturing quote and custom physical samples from Bravane Industry. Submit tech packs, select MOQ from 25 pcs, and get pricing in 24h."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./factory.html",
+    "title": [
+      "Inside Our Manufacturing Facility — Factory Tour & Equipment | Bravane Industry"
+    ],
+    "h1": [
+      "\n              Inside Bravane Industry: Our Manufacturing Facility\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/factory"
+    ],
+    "description": [
+      "Take a tour inside Bravane Industry's vertical apparel manufacturing facility in Sialkot, Pakistan. Explore our specialized production lines, CAD cutting, precision sewing floors, printing bays, and multi-stage QA inspection."
+    ],
+    "robots": [
+      "index, follow"
+    ]
+  },
+  {
+    "file": "./faq.html",
+    "title": [
+      "\n      Frequently Asked Questions | Apparel Manufacturing FAQ — Bravane Industry\n    "
+    ],
+    "h1": [
+      "Frequently Asked Questions"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/faq"
+    ],
+    "description": [
+      "Answers to common questions regarding minimum order quantities (MOQ), custom tech packs, pre-production sampling, fabric options, printing methods, and global shipping."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./index.html",
+    "title": [
+      "Custom Clothing Manufacturer | Private Label & Low MOQ — Bravane Industry"
+    ],
+    "h1": [
+      "\n          Custom Clothing <em>Manufacturing</em> for Global Brands\n        "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/"
+    ],
+    "description": [
+      "Bravane Industry is a professional B2B custom clothing manufacturer in Sialkot, Pakistan. Established B2B experience in OEM/ODM streetwear, sportswear, Gymwear, and Safetywear. Low MOQ from 25 pieces, custom sampling, strict QC, and worldwide export."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./manufacturer/australia.html",
+    "title": [
+      "Apparel Manufacturer for Australian & NZ Brands | Bravane Industry"
+    ],
+    "h1": [
+      "Apparel Manufacturer for Australian Brands"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/manufacturer/australia"
+    ],
+    "description": [
+      "Custom apparel manufacturer serving Australian gymwear, gymwear, and streetwear brands. Low MOQ from 25 pcs, Australian sizing, and express shipping to Sydney, Melbourne & Brisbane."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./manufacturer/canada.html",
+    "title": [
+      "Apparel Manufacturer for Canadian Clothing Brands | Bravane Industry"
+    ],
+    "h1": [
+      "Apparel Manufacturer for Canadian Brands"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/manufacturer/canada"
+    ],
+    "description": [
+      "Custom apparel manufacturer serving Canadian clothing brands, streetwear labels, and athletic teams. Low MOQ from 25 pcs, heavyweight fleece, and express shipping to Canada."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./manufacturer/uk.html",
+    "title": [
+      "Custom Apparel Manufacturer for UK Clothing Brands | Bravane Industry"
+    ],
+    "h1": [
+      "Apparel Manufacturer for UK Clothing Brands"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/manufacturer/uk"
+    ],
+    "description": [
+      "Bespoke cut-and-sew clothing manufacturer serving UK fashion labels, independent streetwear brands, and athletic clubs. Low MOQ from 25 pcs, UK sizing, and express shipping."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./manufacturer/usa.html",
+    "title": [
+      "Apparel Manufacturer for USA Brands & Startups | Bravane Industry"
+    ],
+    "h1": [
+      "Custom Apparel Manufacturer for USA Brands"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/manufacturer/usa"
+    ],
+    "description": [
+      "Custom apparel manufacturer serving USA clothing brands, streetwear labels, and athletic teams. Low MOQ from 25 pcs, US sizing standards, reliable air and sea express shipping to US doorsteps."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./portfolio.html",
+    "title": [
+      "Manufacturing Showcase & Finished Production Runs | Bravane Industry"
+    ],
+    "h1": [
+      "\n          Custom Apparel Manufacturing Showcase &amp; Production Portfolio\n        "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/portfolio"
+    ],
+    "description": [
+      "Explore finished OEM/ODM apparel manufacturing examples, custom cut & sew collections, screen printing, embroidery, and private label execution across sportswear, streetwear, Gymwear, and Safetywear."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./privacy.html",
+    "title": [
+      "Privacy Policy | Bravane Industry"
+    ],
+    "h1": [
+      "\n            Privacy Policy & Intellectual Property Protection\n          "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/privacy"
+    ],
+    "description": [
+      "Privacy Policy for Bravane Industry — understanding how we handle B2B quote inquiries, client tech packs, and customer data."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./product.html",
+    "title": [
+      "Custom Apparel Manufacturing | Bravane Industry"
+    ],
+    "h1": [
+      "Custom Apparel Manufacturing Specifications"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/product"
+    ],
+    "description": [
+      "Custom apparel manufacturing by Bravane Industry. Premium fabrics, precision cut-and-sew, custom private labeling, and low MOQs."
+    ],
+    "robots": [
+      "noindex, follow"
+    ]
+  },
+  {
+    "file": "./products/athletic-shorts.html",
+    "title": [
+      "Custom Athletic Shorts Manufacturer | 2-in-1 Running &amp; Training Shorts — Bravane Industry"
+    ],
+    "h1": [
+      "\r\n              Custom Athletic &amp; Training Shorts Manufacturing\r\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/athletic-shorts"
+    ],
+    "description": [
+      "Custom athletic shorts manufacturer. 4-way stretch poly-spandex, inner compression liner, laser-cut ventilation, zipped phone pockets, and low MOQ starting from 25 pcs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/cargo-pants.html",
+    "title": [
+      "Custom Cargo Pants &amp; Utility Trousers Manufacturer — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Cargo Pants &amp; Utility Trousers Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/cargo-pants"
+    ],
+    "description": [
+      "Custom cargo pants manufacturer. Heavy cotton twill, ripstop, nylon parachute pants with 3D cargo pockets, custom hardware, and low MOQ starting from 25 pcs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/gym-shorts.html",
+    "title": [
+      "Custom Gym Shorts Manufacturer | Heavyweight French Terry &amp; Mesh Shorts — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Gym &amp; Bodybuilding Shorts Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/gym-shorts"
+    ],
+    "description": [
+      "Custom gym shorts manufacturer. Heavyweight French Terry, raw cut hems, double mesh bodybuilding shorts, custom zipper pockets, and low MOQ starting from 25 pcs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/hoodies.html",
+    "title": [
+      "Custom Hoodie Manufacturer | Heavyweight French Terry &amp; Fleece — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Hoodie Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/hoodies"
+    ],
+    "description": [
+      "Bravane Industry is a premier custom hoodie manufacturer. 380–500 GSM heavyweight French Terry, brushed fleece, oversized boxy fits, custom metal aglets, 3D puff print, and embroidery with low MOQ from 25 pieces."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/jackets.html",
+    "title": [
+      "Custom Jackets &amp; Outerwear Manufacturer | Puffers, Windbreakers &amp; Softshells — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Jackets &amp; Outerwear Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/jackets"
+    ],
+    "description": [
+      "Custom jackets &amp; outerwear manufacturer. Down-fill puffers, waterproof seam-sealed windbreakers, 3-layer bonded softshells, and low MOQ starting from 25 pcs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/joggers.html",
+    "title": [
+      "Custom Joggers &amp; Sweatpants Manufacturer | Heavyweight Fleece — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Joggers &amp; Sweatpants Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/joggers"
+    ],
+    "description": [
+      "Custom sweatpants &amp; joggers manufacturer. Heavyweight 380-460 GSM French Terry, vintage pigment washes, custom rib cuffs, YKK zipper pockets, and low MOQ starting from 25 pcs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/leggings.html",
+    "title": [
+      "Custom Leggings Manufacturer | Squat-Proof Butter-Soft gymwear — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Leggings &amp; gymwear Tights Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/leggings"
+    ],
+    "description": [
+      "Custom yoga leggings &amp; gymwear tights manufacturer. 75/25 Nylon Spandex, squat-proof opacity, high-waist compression, seamless construction, and low MOQ starting from 25 pcs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/safety-vests.html",
+    "title": [
+      "High-Visibility Safety Vest Manufacturer | Custom Workwear — Bravane Industry"
+    ],
+    "h1": [
+      "\n              High-Visibility Reflective Safety Vests\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/safety-vests"
+    ],
+    "description": [
+      "Bravane Industry manufactures custom high-visibility safety vests with reflective taping, multi-pocket surveyor layouts, durable polyester fabrics, and low MOQ."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/sports-bras.html",
+    "title": [
+      "Custom Sports Bra Manufacturer | High-Support gymwear Bras — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Sports Bra Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/sports-bras"
+    ],
+    "description": [
+      "Custom sports bra manufacturer. High-support nylon spandex, removable breathable cups, strappy &amp; racerback cuts, tagless branding, and low MOQ starting from 25 pcs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/sports-jerseys.html",
+    "title": [
+      "Custom Sports Jersey Manufacturer | Sublimated Soccer, Basketball &amp; Team Kits — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Sports Jersey Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/sports-jerseys"
+    ],
+    "description": [
+      "Custom sports jersey manufacturer. All-over dye sublimation, breathable micro-mesh, anti-odor wicking fabrics, and low MOQ starting from 25 pcs for teams, clubs, and sports brands."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/sweatshirts.html",
+    "title": [
+      "Custom Sweatshirt &amp; Crewneck Manufacturer | Heavyweight French Terry — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Sweatshirt &amp; Crewneck Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/sweatshirts"
+    ],
+    "description": [
+      "Custom crewneck sweatshirt manufacturer. Heavyweight 350-480 GSM French Terry, vintage pigment washes, custom embroidery, and oversized streetwear fits with low MOQ starting from 25 pcs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/t-shirt.html",
+    "title": [
+      "Custom T-Shirt Manufacturer | Heavyweight, Oversized &amp; Vintage Washed Tees — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom T-Shirt Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/t-shirt"
+    ],
+    "description": [
+      "Bravane Industry is a premier custom T-shirt manufacturer. From heavyweight 220-280 GSM streetwear tees to lightweight basics. Enzyme wash, mineral wash, DTF, puff screen printing, and low MOQ starting from 25 pcs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/tank-tops.html",
+    "title": [
+      "Custom Gym Tank Tops &amp; Stringers Manufacturer — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Gym Tank Tops &amp; Stringers Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/tank-tops"
+    ],
+    "description": [
+      "Custom gym tank tops and muscle stringer manufacturer. 95/5 cotton-elastane, Dri-FIT moisture-wicking mesh, deep Y-backs, and low MOQ starting from 25 pcs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/tracksuits.html",
+    "title": [
+      "Custom Tracksuit Manufacturer | Pro Warmup &amp; Streetwear Sets — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Custom Tracksuit &amp; Warmup Set Manufacturing\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/tracksuits"
+    ],
+    "description": [
+      "Custom tracksuit manufacturer. Poly tricot, loopback French terry, technical crinkle nylon, custom taping, and low MOQ starting from 25 sets for sports teams and streetwear brands."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products/view.html",
+    "title": [
+      "Apparel Specifications & Production Specs | Bravane Industry"
+    ],
+    "h1": [
+      "Custom Apparel Manufacturing Specifications"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/view"
+    ],
+    "description": [
+      "View dynamic apparel specifications, technical fabrics, and customization options manufactured by Bravane Industry."
+    ],
+    "robots": [
+      "noindex, follow"
+    ]
+  },
+  {
+    "file": "./products/work-coveralls.html",
+    "title": [
+      "Heavy-Duty Work Coverall Manufacturer | Industrial Boilersuits — Bravane Industry"
+    ],
+    "h1": [
+      "\n              Heavy-Duty Industrial Work Coveralls &amp; Boiler Suits\n            "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products/work-coveralls"
+    ],
+    "description": [
+      "Bravane Industry is a leading manufacturer of industrial work coveralls and boiler suits. Flame retardant, oil/water repellent, triple-stitched poly-cotton twill, and low MOQs."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./products.html",
+    "title": [
+      "Apparel Products Showcase | Bravane Industry"
+    ],
+    "h1": [
+      "\n            Custom Manufactured Apparel Product Showcase\n          "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/products"
+    ],
+    "description": [
+      "Explore custom apparel products manufactured by Bravane Industry across Sportswear, Streetwear, Gymwear, and Safetywear categories. Low MOQ B2B supply."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./services.html",
+    "title": [
+      "\n      Custom Apparel Manufacturing Services | OEM, ODM & Private Label — Bravane\n      Industry\n    "
+    ],
+    "h1": [
+      "\n            Full-Service OEM & ODM Apparel Manufacturing Solutions\n          "
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/services"
+    ],
+    "description": [
+      "Bravane Industry provides end-to-end custom apparel manufacturing services: Private Label, OEM, ODM, Fabric Sourcing, Sublimation Printing, 3D Embroidery, and Worldwide Export."
+    ],
+    "robots": []
+  },
+  {
+    "file": "./thank-you.html",
+    "title": [
+      "Inquiry Received — Thank You | Bravane Industry"
+    ],
+    "h1": [
+      "Thank You! Your Inquiry is in Review"
+    ],
+    "canonical": [
+      "https://www.bravaneindustry.com/thank-you"
+    ],
+    "description": [
+      "Thank you for submitting your custom apparel manufacturing inquiry to Bravane Industry. Our engineering desk is reviewing your requirements."
+    ],
+    "robots": [
+      "noindex, nofollow"
+    ]
+  }
+]
